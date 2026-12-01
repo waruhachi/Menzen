@@ -253,6 +253,8 @@ static void MenzenRootSettingsChanged(CFNotificationCenterRef center, void *obse
 		[header setProperty:self.unreachableMessage forKey:@"overlay"];
 	} else if (error) {
 		[header setProperty:error forKey:@"overlay"];
+	} else if ([_status[MenzenStatusPublishErrorKey] isKindOfClass:NSString.class]) {
+		[header setProperty:[NSString stringWithFormat:MenzenLocalizedString(@"root.discord_didn_t_accept_the_activity_x", @"Discord didn't accept the activity: %@"), _status[MenzenStatusPublishErrorKey]] forKey:@"overlay"];
 	} else if (self.connecting && self.connectingTime >= MenzenConnectTimeout) {
 		[header setProperty:MenzenLocalizedString(@"root.discord_isn_t_connecting_sign_out", @"Discord isn't connecting. If you're online, sign out and sign in again.") forKey:@"overlay"];
 	} else if (self.connecting) {

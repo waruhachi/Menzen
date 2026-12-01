@@ -261,6 +261,8 @@
 "root.connecting_to_discord" = "Connecting to Discord…";
 /* Settings row and Priority page row. */
 "root.custom_activity" = "Custom Activity";
+/* Shown over the profile on Menzen's main page when Discord refuses the activity Menzen sent, so it doesn't appear on the person's profile. %@ is Discord's own error message, in English. */
+"root.discord_didn_t_accept_the_activity_x" = "Discord didn't accept the activity: %@";
 /* Shown over the profile card when Menzen can't reach Discord. */
 "root.discord_isn_t_connecting_sign_out" = "Discord isn't connecting. If you're online, sign out and sign in again.";
 /* Main on/off switch for Menzen. */

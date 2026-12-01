@@ -294,6 +294,11 @@ static NSDictionary *MenzenActivityInfo(MenzenActivity *activity) {
 	MenzenActivity *_desiredActivity;
 	MenzenActivity *_publishedActivity;
 	BOOL _publishedKnown;
+	// What Discord said it shows, for Settings, and why it last turned an
+	// update down. Bumped on each publish, so a late answer is ignored.
+	MenzenActivity *_acceptedActivity;
+	NSString *_publishError;
+	NSUInteger _publishGeneration;
 	BOOL _publishPending;
 	CFAbsoluteTime _publishFireTime;
 	NSMutableArray<NSNumber *> *_publishTimes;
@@ -389,7 +394,8 @@ static NSDictionary *MenzenActivityInfo(MenzenActivity *activity) {
 	// While disconnected, the status saved with it: the one picked in
 	// Discord, which stays on the account.
 	status[MenzenStatusProfileKey] = _profile;
-	if (_ready && _publishedKnown && _publishedActivity) status[MenzenStatusActivityKey] = MenzenActivityInfo(_publishedActivity);
+	if (_ready && _acceptedActivity) status[MenzenStatusActivityKey] = MenzenActivityInfo(_acceptedActivity);
+	if (_ready) status[MenzenStatusPublishErrorKey] = _publishError;
 	status[MenzenStatusPreviewKey] = _previewInfo;
 
 	return status;
@@ -610,6 +616,8 @@ static NSDictionary *MenzenActivityInfo(MenzenActivity *activity) {
 	_ready = NO;
 	_connectingSince = nil;
 	_publishedKnown = NO;
+	_acceptedActivity = nil;
+	_publishError = nil;
 	_connectionWanted = NO;
 	_connectionGeneration++;
 	_tokenSet = NO;
@@ -785,6 +793,8 @@ static NSDictionary *MenzenActivityInfo(MenzenActivity *activity) {
 	if (_ready) {
 		_rejectedTokenRefreshed = NO;
 		_publishedKnown = NO;
+		_acceptedActivity = nil;
+		_publishError = nil;
 		[_missingAssets removeAllObjects];
 
 		[self schedulePublishAfter:MenzenNewTrackPublishDelay];
@@ -1076,6 +1086,19 @@ static NSString *MenzenAssetPath(id value) {
 	});
 }
 
+- (void)publishFinished:(discordpp::ClientResult &)result activity:(MenzenActivity *)activity generation:(NSUInteger)generation {
+	if (generation != _publishGeneration) return;
+
+	if (!result.Successful()) {
+		[self publishFailed:result];
+		return;
+	}
+
+	_acceptedActivity = activity;
+	_publishError = nil;
+	[self accountStatusChanged];
+}
+
 - (void)publishFailed:(discordpp::ClientResult &)result {
 	// An image key Discord doesn't know fails the whole update: send it again
 	// without that image.
@@ -1099,7 +1122,16 @@ static NSString *MenzenAssetPath(id value) {
 	// after the wait Discord asked for when rate limited.
 	_publishedKnown = NO;
 	float retryAfter = result.RetryAfter();
-	if (retryAfter > 0 || result.Retryable()) [self schedulePublishAfter:MAX(retryAfter, MenzenPublishDelay)];
+
+	if (retryAfter > 0 || result.Retryable()) {
+		[self schedulePublishAfter:MAX(retryAfter, MenzenPublishDelay)];
+		return;
+	}
+
+	// Not tried again, so Settings says why the profile doesn't show it.
+	_acceptedActivity = nil;
+	_publishError = error.length ? error : @(result.ToString().c_str());
+	[self accountStatusChanged];
 }
 
 - (void)publish {
@@ -1123,11 +1155,16 @@ static NSString *MenzenAssetPath(id value) {
 
 	_publishedActivity = activity;
 	_publishedKnown = YES;
-	[self accountStatusChanged];
+	NSUInteger generation = ++_publishGeneration;
 	[self expectCallbacks];
 
+	// Clearing has no answer to wait for.
 	if (!activity) {
 		_client->ClearRichPresence();
+		_acceptedActivity = nil;
+		_publishError = nil;
+		[self accountStatusChanged];
+
 		return;
 	}
 
@@ -1199,8 +1236,8 @@ static NSString *MenzenAssetPath(id value) {
 	}
 
 	__weak typeof(self) weakSelf = self;
-	_client->UpdateRichPresence(std::move(richPresence), [weakSelf](discordpp::ClientResult result) {
-		if (!result.Successful()) [weakSelf publishFailed:result];
+	_client->UpdateRichPresence(std::move(richPresence), [weakSelf, activity, generation](discordpp::ClientResult result) {
+		[weakSelf publishFinished:result activity:activity generation:generation];
 	});
 }
 

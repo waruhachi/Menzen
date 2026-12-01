@@ -16,6 +16,8 @@ static uint64_t const MenzenApplicationId = 1564329461036617748ULL;
 #define MenzenStatusProfileKey @"profile"
 #define MenzenStatusActivityKey @"activity"
 #define MenzenStatusPreviewKey @"preview"
+// Why Discord turned down the last activity sent, as Discord put it.
+#define MenzenStatusPublishErrorKey @"publishError"
 
 #define MenzenActivityKindKey @"kind"
 #define MenzenActivityNameKey @"name"

@@ -12,6 +12,8 @@
 static NSUInteger const MenzenConnectedConnectionLimit = 64;
 // So one process can't take all of them.
 static NSUInteger const MenzenConnectedProcessConnectionLimit = 4;
+// So one process can't fill the list.
+static NSUInteger const MenzenConnectedProcessAppLimit = 4;
 static NSUInteger const MenzenConnectedTextLimit = 128;
 static NSUInteger const MenzenConnectedURLLimit = 512;
 // Requests SpringBoard hasn't shown by then never will be (it restarted).
@@ -297,6 +299,7 @@ static MenzenActivity *MenzenConnectedActivity(NSDictionary *info, NSString *app
 
 	NSString *approved = self.approvals[identifier];
 	if (approved && ![approved isEqualToString:session.process]) return;
+	if (!claimed && [self appCountForProcess:session.process] >= MenzenConnectedProcessAppLimit) return;
 	if (![self rememberApp:identifier name:name process:session.process]) return;
 
 	session.identifier = identifier;
@@ -304,6 +307,16 @@ static MenzenActivity *MenzenConnectedActivity(NSDictionary *info, NSString *app
 	[self updateSession:session];
 	[self askToAllowIfNeeded:session];
 	[self showLatest];
+}
+
+- (NSUInteger)appCountForProcess:(NSString *)process {
+	NSUInteger count = 0;
+
+	for (NSDictionary *app in MenzenConnectedApps().allValues) {
+		if ([app[MenzenConnectedAppProcessKey] isEqual:process]) count++;
+	}
+
+	return count;
 }
 
 - (void)askToAllowIfNeeded:(MenzenConnectedSession *)session {

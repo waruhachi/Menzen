@@ -124,6 +124,8 @@
 "connected.apps" = "Apps";
 /* Message of the alert that confirms removing a tweak from Connected Apps. It's listed again the next time the tweak asks to show activity. */
 "connected.it_shows_up_here_again" = "It shows up here again, switched off, the next time it asks to show activity.";
+/* Footer on a tweak's page in Connected Apps. %@ is the code signing identifier of the program that asked to show activity, such as com.example.tweak. Leave %@ untranslated. */
+"connected.registered_by_x" = "Registered by %@.";
 /* Button in the alert that confirms removing a tweak from Connected Apps. */
 "connected.remove" = "Remove";
 /* Button on a tweak's page in Connected Apps that removes it from the list. */

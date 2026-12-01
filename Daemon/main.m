@@ -80,8 +80,8 @@ int main(int argc, char *argv[]) {
 		MenzenConnectedListener *connected = [[MenzenConnectedListener alloc] initWithPresence:presence];
 		[connected start];
 
-		service.setConnectedAppHandler = ^(NSString *identifier, BOOL allowed) {
-			[connected setApp:identifier allowed:allowed];
+		service.setConnectedAppHandler = ^(NSString *identifier, NSString *process, BOOL allowed) {
+			[connected setApp:identifier process:process allowed:allowed];
 		};
 
 		service.removeConnectedAppHandler = ^(NSString *identifier) {

@@ -220,9 +220,9 @@ static NSString *MenzenSettingsApp(NSXPCConnection *connection) {
 	});
 }
 
-- (void)setConnectedApp:(NSString *)identifier allowed:(BOOL)allowed reply:(void (^)(void))reply {
+- (void)setConnectedApp:(NSString *)identifier process:(NSString *)process allowed:(BOOL)allowed reply:(void (^)(void))reply {
 	dispatch_async(dispatch_get_main_queue(), ^{
-		if (MenzenConnectedIdentifierIsValid(identifier) && self.setConnectedAppHandler) self.setConnectedAppHandler(identifier, allowed);
+		if (MenzenConnectedIdentifierIsValid(identifier) && self.setConnectedAppHandler) self.setConnectedAppHandler(identifier, [process isKindOfClass:NSString.class] ? process : nil, allowed);
 		reply();
 	});
 }

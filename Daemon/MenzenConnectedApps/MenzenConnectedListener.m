@@ -254,20 +254,13 @@ static MenzenActivity *MenzenConnectedActivity(NSDictionary *info, NSString *app
 	return YES;
 }
 
-- (void)setApp:(NSString *)identifier allowed:(BOOL)allowed {
+// Allowed only for the process Settings showed, which must still be the one
+// that registered the app.
+- (void)setApp:(NSString *)identifier process:(NSString *)process allowed:(BOOL)allowed {
 	NSMutableDictionary *approvals = [self.approvals mutableCopy];
 
 	if (allowed) {
-		// The process connected now, else the one it was last time.
-		NSString *process;
-
-		for (MenzenConnectedSession *session in _sessions) {
-			if ([session.identifier isEqualToString:identifier] && session.process) process = session.process;
-		}
-
-		id remembered = MenzenConnectedApps()[identifier][MenzenConnectedAppProcessKey];
-		if (!process && [remembered isKindOfClass:NSString.class] && [remembered length]) process = remembered;
-		if (!process) return;
+		if (!process.length || ![[self processForApp:identifier] isEqualToString:process]) return;
 
 		approvals[identifier] = process;
 	} else {
@@ -277,6 +270,11 @@ static MenzenActivity *MenzenConnectedActivity(NSDictionary *info, NSString *app
 	if ([approvals isEqualToDictionary:self.approvals] || ![self saveApprovals:approvals]) return;
 
 	[self settingsChanged];
+}
+
+- (NSString *)processForApp:(NSString *)identifier {
+	id process = MenzenConnectedApps()[identifier][MenzenConnectedAppProcessKey];
+	return [process isKindOfClass:NSString.class] && [process length] ? process : nil;
 }
 
 - (MenzenClientState)stateForSession:(MenzenConnectedSession *)session {
@@ -292,7 +290,11 @@ static MenzenActivity *MenzenConnectedActivity(NSDictionary *info, NSString *app
 	if (!MenzenConnectedIdentifierIsValid(identifier) || !name) return;
 	// One app per connection, for as long as it lasts.
 	if (session.identifier && ![session.identifier isEqualToString:identifier]) return;
-	// Allowed for another process: this one can't take its place.
+	// The first process to register an app keeps it until it's removed, so
+	// another can't take its place, before or after it's allowed.
+	NSString *claimed = [self processForApp:identifier];
+	if (claimed && ![claimed isEqualToString:session.process]) return;
+
 	NSString *approved = self.approvals[identifier];
 	if (approved && ![approved isEqualToString:session.process]) return;
 	if (![self rememberApp:identifier name:name process:session.process]) return;

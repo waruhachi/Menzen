@@ -90,7 +90,9 @@ static void MenzenConnectedAppsChanged(CFNotificationCenterRef center, void *obs
 
 @end
 
-@implementation MenzenConnectedAppListController
+@implementation MenzenConnectedAppListController {
+	NSString *_process;
+}
 
 - (NSString *)appIdentifier {
 	return [self.specifier propertyForKey:@"connectedApp"];
@@ -105,7 +107,16 @@ static void MenzenConnectedAppsChanged(CFNotificationCenterRef center, void *obs
 - (NSArray *)specifiers {
 	if (!_specifiers) {
 		NSMutableArray *specifiers = [NSMutableArray array];
-		[specifiers addObject:[PSSpecifier emptyGroupSpecifier]];
+
+		// The process that registered the app, as shown here, is the one
+		// allowing it allows.
+		id process = MenzenConnectedApps()[self.appIdentifier][MenzenConnectedAppProcessKey];
+		_process = [process isKindOfClass:NSString.class] && [process length] ? process : nil;
+
+		PSSpecifier *group = [PSSpecifier emptyGroupSpecifier];
+		if (_process) [group setProperty:[NSString stringWithFormat:MenzenLocalizedString(@"connected.registered_by_x", @"Registered by %@."), _process] forKey:@"footerText"];
+		[specifiers addObject:group];
+
 		PSSpecifier *allowed = [PSSpecifier preferenceSpecifierNamed:self.specifier.name target:self set:@selector(setAllowed:specifier:) get:@selector(allowed:) detail:nil cell:PSSwitchCell edit:nil];
 		[specifiers addObject:allowed];
 
@@ -133,7 +144,7 @@ static void MenzenConnectedAppsChanged(CFNotificationCenterRef center, void *obs
 		[weakSelf reloadSpecifiers];
 	};
 
-	[MenzenServiceProxy(reload) setConnectedApp:self.appIdentifier allowed:allowed.boolValue reply:^{
+	[MenzenServiceProxy(reload) setConnectedApp:self.appIdentifier process:_process allowed:allowed.boolValue reply:^{
 		dispatch_async(dispatch_get_main_queue(), reload);
 	}];
 }

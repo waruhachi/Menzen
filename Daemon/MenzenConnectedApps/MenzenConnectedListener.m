@@ -206,8 +206,10 @@ static MenzenActivity *MenzenConnectedActivity(NSDictionary *info, NSString *app
 	id saved = MenzenKeychainLoadItem(MenzenConnectedApprovalsAccount, &status);
 
 	if (status == errSecItemNotFound) {
-		_approvals = [self approvalsFromSettings];
-		if (_approvals.count) MenzenKeychainSaveItem(MenzenConnectedApprovalsAccount, _approvals);
+		NSDictionary *moved = [self approvalsFromSettings];
+		if (MenzenKeychainSaveItem(MenzenConnectedApprovalsAccount, moved) != errSecSuccess) return @{};
+
+		_approvals = moved;
 
 		return _approvals;
 	}
@@ -240,9 +242,10 @@ static MenzenActivity *MenzenConnectedActivity(NSDictionary *info, NSString *app
 	return approvals;
 }
 
+// Kept even when empty: a missing item means the settings haven't been moved
+// over yet, and they mustn't be read again.
 - (BOOL)saveApprovals:(NSDictionary<NSString *, NSString *> *)approvals {
-	OSStatus status = approvals.count ? MenzenKeychainSaveItem(MenzenConnectedApprovalsAccount, approvals) : MenzenKeychainDeleteItem(MenzenConnectedApprovalsAccount);
-	if (status != errSecSuccess) return NO;
+	if (MenzenKeychainSaveItem(MenzenConnectedApprovalsAccount, approvals) != errSecSuccess) return NO;
 
 	_approvals = [approvals copy];
 	MenzenWriteSetting(MenzenSettingConnectedAllowed, [approvals.allKeys sortedArrayUsingSelector:@selector(compare:)]);

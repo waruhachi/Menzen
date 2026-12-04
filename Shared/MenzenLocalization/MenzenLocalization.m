@@ -1,5 +1,3 @@
-#import <roothide.h>
-
 #import "MenzenLocalization.h"
 
 static NSBundle *MenzenLocalizationBundle(void) {

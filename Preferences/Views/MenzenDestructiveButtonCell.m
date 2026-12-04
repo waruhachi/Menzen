@@ -1,5 +1,3 @@
-#import <UIKit/UIKit.h>
-
 #import "MenzenDestructiveButtonCell.h"
 
 @implementation MenzenDestructiveButtonCell

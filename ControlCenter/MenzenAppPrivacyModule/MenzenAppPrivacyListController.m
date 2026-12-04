@@ -1,7 +1,3 @@
-#import <Preferences/PSSpecifier.h>
-
-#import "../../Preferences/Helpers/MenzenAppIcon.h"
-#import "../../Shared/MenzenAppPrivacy.h"
 #import "MenzenAppPrivacyListController.h"
 
 static NSString *const MenzenAppPrivacyValueKey = @"menzenApp";

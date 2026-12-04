@@ -1,4 +1,5 @@
 #import <Foundation/Foundation.h>
+#import <dlfcn.h>
 
 // An app is on screen while FrontBoard gives it the visibility endowment, so
 // the home screen, the lock screen and the app switcher take it away. Nothing

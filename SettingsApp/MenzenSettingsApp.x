@@ -1,7 +1,4 @@
-#import <Preferences/PSListController.h>
-#import <Preferences/PSSpecifier.h>
-#import <UIKit/UIKit.h>
-#import <roothide.h>
+#import "MenzenSettingsApp.h"
 
 @interface PSListController (MenzenURL)
 - (void)handleURL:(NSDictionary *)url withCompletion:(void (^)(void))completion;

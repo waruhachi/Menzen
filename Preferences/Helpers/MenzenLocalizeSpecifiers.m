@@ -1,4 +1,3 @@
-#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
 #import "MenzenLocalizeSpecifiers.h"
 
 static NSString *MenzenLocalizedProperty(PSSpecifier *specifier, NSString *property) {

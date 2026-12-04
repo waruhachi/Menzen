@@ -1,5 +1,9 @@
 #import <ControlCenterUIKit/CCUIContentModule-Protocol.h>
 #import <UIKit/UIKit.h>
+#import <objc/runtime.h>
+
+#import "../../Shared/MenzenAppPrivacy.h"
+#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
 
 @interface CCUIButtonModuleViewController : UIViewController
 @property (nonatomic, strong) UIImage *glyphImage;

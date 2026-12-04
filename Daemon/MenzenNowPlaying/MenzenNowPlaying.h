@@ -1,4 +1,8 @@
 #import <Foundation/Foundation.h>
+#import <dlfcn.h>
+
+#import "../../Shared/MenzenMediaRemote.h"
+#import "../../Shared/MenzenTrackExtras.h"
 
 @interface MenzenTrack : NSObject
 // The app the user would recognise: the parent app when MediaRemote reports

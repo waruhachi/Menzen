@@ -1,5 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
-#import "../../Shared/MenzenProvider/MenzenResponses.h"
+#import "MenzenDisneyPlus.h"
 
 // An episode is published as its show, with "S1:E1 <episode>" as the artist
 // and the stream's signed URL as the asset URL, which is replaced here. The

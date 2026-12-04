@@ -1,5 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
-#import "../../Shared/MenzenProvider/MenzenResponses.h"
+#import "MenzenParamount.h"
 
 // Pluto TV and Paramount+ share Paramount's API. Both publish an episode's
 // title with its show as the album, but no season or episode; the API has

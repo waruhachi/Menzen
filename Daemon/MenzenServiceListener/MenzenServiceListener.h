@@ -1,4 +1,16 @@
 #import <Foundation/Foundation.h>
+#import <Security/Security.h>
+#import <roothide.h>
+#import <stdlib.h>
+#import <sys/param.h>
+
+#import "../../Shared/MenzenConnectedApps.h"
+#import "../../Shared/MenzenService.h"
+#import "../MenzenApps/MenzenAppCatalog.h"
+#import "../MenzenApps/MenzenAppChecker.h"
+#import "../MenzenApps/MenzenAppInfo.h"
+#import "../MenzenCodeSigning/MenzenCodeSigning.h"
+#import "../MenzenDiscord/MenzenDiscord.h"
 
 @class MenzenAppChecker;
 @class MenzenDiscord;

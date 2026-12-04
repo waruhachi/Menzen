@@ -1,6 +1,4 @@
-#import <objc/runtime.h>
-
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenSpotify.h"
 
 // The cover and links come from the player's track metadata; the artist's
 // picture from Spotify's internal API, through the app's own signed-in data

@@ -1,8 +1,4 @@
-#import <objc/runtime.h>
-
-#import "../../Shared/MenzenSettings.h"
 #import "MenzenSettingModule.h"
-#import "MenzenToggleViewController.h"
 
 @interface CCUIToggleModule (MenzenContentViewController)
 - (UIViewController *)contentViewControllerForContext:(id)context;

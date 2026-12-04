@@ -1,11 +1,4 @@
-#import "../../Shared/MenzenCustomActivity.h"
-#import "../../Shared/MenzenProviders.h"
-#import "../../Shared/MenzenSettings.h"
-#import "../MenzenApps/MenzenAppCatalog.h"
-#import "../MenzenApps/MenzenAppInfo.h"
-#import "../MenzenDiscord/MenzenDiscord.h"
 #import "MenzenPresence.h"
-#import "MenzenTrackActivity.h"
 
 // Pausing briefly, skipping around, a look at the app switcher or a quick
 // reply in another app shouldn't flicker the status.

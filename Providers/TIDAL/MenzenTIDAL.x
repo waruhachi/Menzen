@@ -1,5 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
-#import "../../Shared/MenzenProvider/MenzenResponses.h"
+#import "MenzenTIDAL.h"
 
 // The app publishes no IDs. Before playing a track it loads it from the API
 // with albums.coverArt included; the request is changed to also include the

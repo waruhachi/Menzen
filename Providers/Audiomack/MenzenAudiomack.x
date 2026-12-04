@@ -1,6 +1,4 @@
-#import <CoreData/CoreData.h>
-
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenAudiomack.h"
 
 // The app publishes no IDs. Its songs and albums are Core Data Items, made
 // from API responses whether or not they're saved, with slugs, the album's

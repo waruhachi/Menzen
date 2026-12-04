@@ -1,5 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
-#import "../../Shared/MenzenProvider/MenzenResponses.h"
+#import "MenzenQobuz.h"
 
 // The app publishes no IDs. Tracks and artist pictures come from the API,
 // which the app calls through Swift's async URLSession API, matched by title

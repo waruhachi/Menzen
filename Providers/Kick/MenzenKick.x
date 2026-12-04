@@ -1,5 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
-#import "../../Shared/MenzenProvider/MenzenResponses.h"
+#import "MenzenKick.h"
 
 // The player (React Native) only has the stream's URL. The thumbnail comes
 // from the channel info the app fetches as a channel opens, matched by

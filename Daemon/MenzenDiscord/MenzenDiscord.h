@@ -1,4 +1,10 @@
 #import <Foundation/Foundation.h>
+#import <Security/Security.h>
+
+#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
+#import "../../Shared/MenzenService.h"
+#import "MenzenDeviceSignIn.h"
+#import "MenzenKeychain.h"
 
 typedef NS_ENUM(NSInteger, MenzenActivityKind) {
 	MenzenActivityKindListening,

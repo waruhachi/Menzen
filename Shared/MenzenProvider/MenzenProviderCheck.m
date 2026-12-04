@@ -1,9 +1,4 @@
-#import <UIKit/UIKit.h>
-#import <objc/runtime.h>
-
-#import "../MenzenSettings.h"
-#import "../MenzenSupport.h"
-#import "MenzenProvider.h"
+#import "MenzenProviderCheck.h"
 
 static dispatch_queue_t MenzenStatusQueue(void) {
 	static dispatch_queue_t queue;

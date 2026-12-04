@@ -1,6 +1,4 @@
-#import <dlfcn.h>
-
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenHBOMax.h"
 
 // The cover is the last image PlayerCore fetched from the app's image
 // server; the app publishes only its bytes. Untested: found from the app's

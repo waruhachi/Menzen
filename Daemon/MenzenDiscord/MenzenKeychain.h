@@ -1,4 +1,5 @@
 #import <Foundation/Foundation.h>
+#import <Security/Security.h>
 
 // Keychain items in an access group only menzend is entitled to, such as the
 // Discord tokens. Readable after the first unlock, never synced or backed up

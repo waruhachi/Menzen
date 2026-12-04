@@ -1,5 +1,8 @@
 #import <Foundation/Foundation.h>
 
+#import "../../Shared/MenzenApps.h"
+#import "../../Shared/MenzenProviders.h"
+
 typedef NS_ENUM(NSInteger, MenzenSupportState) {
 	MenzenSupportStateNotHooked,
 	MenzenSupportStateNotChecked,

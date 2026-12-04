@@ -1,5 +1,7 @@
 #import <Foundation/Foundation.h>
 
+#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
+
 // For devices whose WebKit can't run Discord's sign-in page (RFC 8628). The
 // device code is what polling proves itself with, so it never leaves this
 // object.

@@ -1,7 +1,3 @@
-#import <UIKit/UIKit.h>
-
-#import "../../Shared/MenzenCustomActivity.h"
-#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
 #import "MenzenImageCheck.h"
 
 static NSTimeInterval const MenzenImageCheckTimeout = 15;

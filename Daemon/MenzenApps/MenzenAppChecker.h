@@ -1,4 +1,10 @@
 #import <Foundation/Foundation.h>
+#import <dlfcn.h>
+#import <notify.h>
+#import <signal.h>
+
+#import "../../Shared/MenzenApps.h"
+#import "../../Shared/MenzenService.h"
 
 // Launches apps in the background, one at a time, so each provider has checked
 // its app's version before the user opens it.

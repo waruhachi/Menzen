@@ -1,7 +1,3 @@
-#import <CoreImage/CoreImage.h>
-
-#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
-#import "../Helpers/MenzenServiceClient.h"
 #import "MenzenOtherDeviceSignIn.h"
 
 static CGFloat const MenzenCodeSize = 240;

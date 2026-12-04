@@ -1,4 +1,3 @@
-#import "../../Shared/MenzenThrottle.h"
 #import "MenzenServiceClient.h"
 
 NSNotificationName const MenzenStatusDidChangeNotification = @"MenzenStatusDidChangeNotification";

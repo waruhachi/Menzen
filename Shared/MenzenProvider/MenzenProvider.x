@@ -1,5 +1,3 @@
-#import <os/lock.h>
-
 #import "MenzenProvider.h"
 
 NSString *MenzenString(id value) {

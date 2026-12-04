@@ -1,5 +1,3 @@
-#import <dlfcn.h>
-
 #import "MenzenForegroundApps.h"
 
 // Unchanged from iOS 14 through 26.

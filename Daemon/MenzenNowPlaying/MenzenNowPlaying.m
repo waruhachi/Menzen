@@ -1,7 +1,3 @@
-#import <dlfcn.h>
-
-#import "../../Shared/MenzenMediaRemote.h"
-#import "../../Shared/MenzenTrackExtras.h"
 #import "MenzenNowPlaying.h"
 
 // The key constants' values are their own names, so plain strings work and

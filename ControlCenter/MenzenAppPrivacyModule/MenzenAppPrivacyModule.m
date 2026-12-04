@@ -1,7 +1,3 @@
-#import <objc/runtime.h>
-
-#import "../../Shared/MenzenAppPrivacy.h"
-#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
 #import "MenzenAppPrivacyModule.h"
 
 @interface UIImage (MenzenPrivate)

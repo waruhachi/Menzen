@@ -1,5 +1,10 @@
 #import <Foundation/Foundation.h>
 
+#import "../../Shared/MenzenApps.h"
+#import "../../Shared/MenzenProviders.h"
+#import "../../Shared/MenzenService.h"
+#import "MenzenAppInfo.h"
+
 // Checked with their ETags, so most checks download nothing.
 @interface MenzenAppCatalog : NSObject
 @property (nonatomic, copy) void (^changedHandler)(void);

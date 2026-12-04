@@ -1,13 +1,3 @@
-#import <Preferences/PSSpecifier.h>
-#import <UIKit/UIKit.h>
-
-#import "../../Shared/MenzenCustomActivity.h"
-#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
-#import "../../Shared/MenzenService.h"
-#import "../Helpers/MenzenImageCheck.h"
-#import "../Views/MenzenChoiceCells.h"
-#import "../Views/MenzenDestructiveButtonCell.h"
-#import "../Views/MenzenPreviewCells.h"
 #import "MenzenCustomListController.h"
 
 @interface UITableViewCell (MenzenEditable)

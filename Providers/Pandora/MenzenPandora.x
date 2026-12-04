@@ -1,6 +1,4 @@
-#import <objc/runtime.h>
-
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenPandora.h"
 
 // The external content ID is the track's Pandora ID ("TR:<n>::<n>"). Station
 // tracks keep the API's answer (-response), with the cover and pages.

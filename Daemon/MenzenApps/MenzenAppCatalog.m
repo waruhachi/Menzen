@@ -1,8 +1,4 @@
-#import "../../Shared/MenzenApps.h"
-#import "../../Shared/MenzenProviders.h"
-#import "../../Shared/MenzenService.h"
 #import "MenzenAppCatalog.h"
-#import "MenzenAppInfo.h"
 
 static NSString *const MenzenCatalogURL = @"https://raw.githubusercontent.com/waruhachi/Menzen/catalog/";
 static NSString *const MenzenGamesFile = @"games.json";

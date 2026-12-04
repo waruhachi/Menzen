@@ -1,6 +1,4 @@
-#import <sqlite3.h>
-
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenSoundCloud.h"
 
 // The now playing code reads a short-lived Playback.PlayerItem just before
 // it publishes; what the items said is matched by title and artist.

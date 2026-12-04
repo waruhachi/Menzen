@@ -1,7 +1,3 @@
-#import <dlfcn.h>
-
-#import "../../Shared/MenzenApps.h"
-#import "../../Shared/MenzenProviders.h"
 #import "MenzenAppInfo.h"
 
 @interface AVSystemController : NSObject

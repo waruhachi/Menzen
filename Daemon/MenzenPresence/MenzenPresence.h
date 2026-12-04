@@ -1,5 +1,13 @@
 #import <Foundation/Foundation.h>
 
+#import "../../Shared/MenzenCustomActivity.h"
+#import "../../Shared/MenzenProviders.h"
+#import "../../Shared/MenzenSettings.h"
+#import "../MenzenApps/MenzenAppCatalog.h"
+#import "../MenzenApps/MenzenAppInfo.h"
+#import "../MenzenDiscord/MenzenDiscord.h"
+#import "MenzenTrackActivity.h"
+
 @class MenzenActivity;
 @class MenzenDiscord;
 @class MenzenAppCatalog;

@@ -1,4 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenDeezer.h"
 
 // The app publishes no IDs; +[DZRAudioPlayer sharedAudioPlayer].currentTrack
 // has them, and the cover and artist picture hashes (coverSeed).

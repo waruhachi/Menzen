@@ -1,4 +1,5 @@
 #import <Foundation/Foundation.h>
+#import <objc/runtime.h>
 
 // For apps that keep what they play in Swift values the runtime can't read:
 // the same data comes from their API responses.

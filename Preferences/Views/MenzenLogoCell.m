@@ -1,6 +1,3 @@
-#import <Preferences/PSSpecifier.h>
-
-#import "../Helpers/MenzenImageLoader.h"
 #import "MenzenLogoCell.h"
 
 static CGFloat const MenzenLogoSize = 44;

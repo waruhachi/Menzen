@@ -1,7 +1,4 @@
-#import <objc/runtime.h>
-
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
-#import "../../Shared/MenzenProvider/MenzenResponses.h"
+#import "MenzenAmazonMusic.h"
 
 // The app publishes no IDs. The playing track's row (AMPersistentEntity's
 // _objectDictionary) has its ASINs, and the album's cover URL comes from

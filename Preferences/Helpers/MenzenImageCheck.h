@@ -1,4 +1,8 @@
 #import <Foundation/Foundation.h>
+#import <UIKit/UIKit.h>
+
+#import "../../Shared/MenzenCustomActivity.h"
+#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
 
 FOUNDATION_EXPORT void MenzenCheckImageLink(NSString *link, void (^completion)(NSString *problem));
 

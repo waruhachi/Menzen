@@ -1,6 +1,3 @@
-#import <Preferences/PSSpecifier.h>
-
-#import "../../Shared/MenzenSettings.h"
 #import "MenzenListController.h"
 
 // As root, PSListController would read and write root's own settings.

@@ -1,4 +1,8 @@
 #import <Foundation/Foundation.h>
+#import <dlfcn.h>
+
+#import "../../Shared/MenzenApps.h"
+#import "../../Shared/MenzenProviders.h"
 
 FOUNDATION_EXPORT NSString *MenzenAppName(NSString *bundleIdentifier);
 // What chat apps play is a voice message or a call, not something to show.

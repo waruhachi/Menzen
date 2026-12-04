@@ -1,3 +1,5 @@
+#import <Preferences/PSListController.h>
+#import <Preferences/PSSpecifier.h>
 #import <Preferences/PSTableCell.h>
 
 // The system's row height on iOS 26, like the switches'.

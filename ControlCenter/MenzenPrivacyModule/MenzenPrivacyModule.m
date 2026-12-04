@@ -1,4 +1,3 @@
-#import "../../Shared/MenzenSettings.h"
 #import "MenzenPrivacyModule.h"
 
 @implementation MenzenPrivacyModule

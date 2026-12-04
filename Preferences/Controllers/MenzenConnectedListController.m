@@ -1,11 +1,3 @@
-#import <Preferences/PSSpecifier.h>
-#import <UIKit/UIKit.h>
-
-#import "../../Shared/MenzenConnectedApps.h"
-#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
-#import "../Helpers/MenzenAppIcon.h"
-#import "../Helpers/MenzenServiceClient.h"
-#import "../Views/MenzenDestructiveButtonCell.h"
 #import "MenzenConnectedListController.h"
 
 static void MenzenConnectedAppsChanged(CFNotificationCenterRef center, void *observer, CFNotificationName name, const void *object, CFDictionaryRef userInfo) {

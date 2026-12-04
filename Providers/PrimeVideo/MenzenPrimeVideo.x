@@ -1,4 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenPrimeVideo.h"
 
 // An episode is published as its show, with "Season 1, Ep. 1 <episode>" as
 // the artist. The cover and ID come from the playing AIVPlaybackTitle; the

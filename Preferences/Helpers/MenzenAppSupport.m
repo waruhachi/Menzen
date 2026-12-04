@@ -1,5 +1,3 @@
-#import "../../Shared/MenzenApps.h"
-#import "../../Shared/MenzenProviders.h"
 #import "MenzenAppSupport.h"
 
 NSString *MenzenInstalledVersion(NSDictionary *provider) {

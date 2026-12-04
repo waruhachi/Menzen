@@ -1,6 +1,4 @@
-#import <UIKit/UIKit.h>
-
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenTwitch.h"
 
 // The player (React Native) has the stream's URL, whose path has the
 // channel's login; only the login is taken from it. The playing view owns

@@ -1,5 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
-#import "../../Shared/MenzenProvider/MenzenResponses.h"
+#import "MenzenTubi.h"
 
 // The app publishes "Tubi - Now Playing" as the artist, and the stream as the
 // asset URL, which carries a token and is replaced here. The content API has

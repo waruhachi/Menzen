@@ -1,5 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
-#import "../../Shared/MenzenProvider/MenzenResponses.h"
+#import "MenzenHulu.h"
 
 // An episode is published as "<show> | S1 E1 - <episode>". The content API
 // describes each episode and movie by the ID the app publishes; its stills

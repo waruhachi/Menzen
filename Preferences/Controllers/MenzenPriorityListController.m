@@ -1,8 +1,3 @@
-#import <Preferences/PSSpecifier.h>
-#import <UIKit/UIKit.h>
-
-#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
-#import "../../Shared/MenzenSettings.h"
 #import "MenzenPriorityListController.h"
 
 static NSString *MenzenSourceTitle(NSString *source) {

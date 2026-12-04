@@ -1,10 +1,3 @@
-#import <Preferences/PSSpecifier.h>
-
-#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
-#import "../../Shared/MenzenService.h"
-#import "../Helpers/MenzenDiscordColors.h"
-#import "../Helpers/MenzenImageLoader.h"
-#import "MenzenActivityView.h"
 #import "MenzenProfileCell.h"
 
 static CGFloat const MenzenBannerHeight = 100;

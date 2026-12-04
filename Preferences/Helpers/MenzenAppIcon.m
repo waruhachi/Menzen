@@ -1,5 +1,3 @@
-#import <UIKit/UIKit.h>
-
 #import "MenzenAppIcon.h"
 
 @interface UIImage (MenzenPrivate)

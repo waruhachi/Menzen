@@ -1,6 +1,5 @@
 
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
-#import "../../Shared/MenzenThrottle.h"
+#import "MenzenAppleMusic.h"
 
 // The info already has the cover and catalog IDs, but not the artist's
 // picture, which comes from the app's own store metadata request. The

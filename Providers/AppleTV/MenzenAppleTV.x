@@ -1,4 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenAppleTV.h"
 
 // An episode is published as its show alone, through AVKit's
 // AVNowPlayingInfoController with a MediaRemote dictionary, not

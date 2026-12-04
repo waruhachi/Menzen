@@ -1,5 +1,14 @@
 #import <Foundation/Foundation.h>
 
+#import "../../Client/Menzen.h"
+#import "../../Shared/MenzenConnectedApps.h"
+#import "../../Shared/MenzenCustomActivity.h"
+#import "../../Shared/MenzenService.h"
+#import "../MenzenCodeSigning/MenzenCodeSigning.h"
+#import "../MenzenDiscord/MenzenDiscord.h"
+#import "../MenzenDiscord/MenzenKeychain.h"
+#import "../MenzenPresence/MenzenPresence.h"
+
 @class MenzenPresence;
 
 @interface MenzenConnectedListener : NSObject

@@ -1,7 +1,4 @@
-#import <roothide.h>
-
-#import "../Shared/MenzenConnectedApps.h"
-#import "../Shared/MenzenLocalization/MenzenLocalization.h"
+#import "MenzenSpringBoard.h"
 
 @interface BBSectionIconVariant : NSObject
 + (instancetype)variantWithFormat:(NSInteger)format imageData:(NSData *)imageData;

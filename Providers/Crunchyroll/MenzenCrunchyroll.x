@@ -1,5 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
-#import "../../Shared/MenzenProvider/MenzenResponses.h"
+#import "MenzenCrunchyroll.h"
 
 // Thumbnails come from the content API, which the app calls through Swift's
 // async URLSession API, matched by content ID, else by title and series.

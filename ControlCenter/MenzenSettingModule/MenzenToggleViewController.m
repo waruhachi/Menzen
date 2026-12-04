@@ -1,5 +1,3 @@
-#import <objc/runtime.h>
-
 #import "MenzenToggleViewController.h"
 
 // Control Center sets every glyph as a template, tinted in one color. As the

@@ -1,12 +1,9 @@
 #import "MenzenDiscord.h"
 
+// The SDK's C++ wrapper is compiled into this file only, so it stays out of
+// the header, which plain Objective-C files import too.
 #define DISCORDPP_IMPLEMENTATION
-#import <Security/Security.h>
 
-#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
-#import "../../Shared/MenzenService.h"
-#import "MenzenDeviceSignIn.h"
-#import "MenzenKeychain.h"
 #include "discordpp.h"
 
 // identify: badges, banner and Nitro for the settings pane (/users/@me).

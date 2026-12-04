@@ -1,5 +1,5 @@
 
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenYouTube.h"
 
 // Without Premium, YouTube publishes nothing, so this publishes from the
 // player; with it, only the extras are added.

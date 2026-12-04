@@ -1,5 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <MediaPlayer/MediaPlayer.h>
+#import <os/lock.h>
 
 #import "../MenzenTrackExtras.h"
 

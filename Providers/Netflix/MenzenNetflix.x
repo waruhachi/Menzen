@@ -1,6 +1,4 @@
-#import <UIKit/UIKit.h>
-
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenNetflix.h"
 
 // An episode is published as "Netflix - <show>". The player's
 // model.videoModel has the real title, show, numbers and cover.

@@ -1,4 +1,3 @@
-#import "../../Shared/MenzenLocalization/MenzenLocalization.h"
 #import "MenzenDeviceSignIn.h"
 
 typedef void (^MenzenDeviceSignInCompletion)(NSString *accessToken, NSString *refreshToken, NSTimeInterval expiresIn, NSString *error);

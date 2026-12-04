@@ -1,5 +1,3 @@
-#import <objc/runtime.h>
-
 #import "MenzenResponses.h"
 
 typedef void (^MenzenCompletionHandler)(NSData *, NSURLResponse *, NSError *);

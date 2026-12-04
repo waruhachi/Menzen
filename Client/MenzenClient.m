@@ -1,9 +1,4 @@
-#import <dlfcn.h>
-#import <roothide.h>
-
-#import "../Shared/MenzenConnectedApps.h"
-#import "../Shared/MenzenService.h"
-#import "Menzen.h"
+#import "MenzenClient.h"
 
 // Sandboxed processes (App Store apps, most daemons) can't look the service
 // up on their own; libSandy's profile lets them. Loaded rather than linked,

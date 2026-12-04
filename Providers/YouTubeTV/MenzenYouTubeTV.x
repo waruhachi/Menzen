@@ -1,4 +1,4 @@
-#import "../../Shared/MenzenProvider/MenzenProvider.h"
+#import "MenzenYouTubeTV.h"
 
 // The cover comes from YTLockScreenControllerState, built just before the
 // app publishes, keyed by the external content ID. The player itself only

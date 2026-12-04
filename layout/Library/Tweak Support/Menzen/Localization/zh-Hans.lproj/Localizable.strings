@@ -144,8 +144,6 @@
 "image.small_picture" = "小图";
 /* Problem with a picture link: it downloaded but isn't a readable image. */
 "image.the_image_couldn_t_be_read" = "无法读取图片。";
-/* Problem with a picture link. Keep https:// as it is. */
-"image.the_link_has_to_start_with" = "链接必须以 https:// 开头，且不能包含令牌、密钥或密码。";
 /* Problem with a picture link: it points to a web page, not an image file. */
 "image.the_link_isn_t_an_image" = "该链接并非图片链接。请使用图片本身的链接，而非图片所在网页的链接。";
 /* Problem with a picture link. %ld is an HTTP status code, such as 404. */

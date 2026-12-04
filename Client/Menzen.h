@@ -13,7 +13,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 // Whether what you send shows.
 typedef NS_ENUM(NSInteger, MenzenClientState) {
-	// Menzen isn't installed or can't be reached from this process yet.
+	// Menzen isn't installed, can't be reached from this process yet, or
+	// turned this client away (see initWithIdentifier:name:).
 	MenzenClientStateUnavailable = 0,
 	// The user has Menzen or Connected Apps turned off.
 	MenzenClientStateOff = 1,
@@ -71,6 +72,11 @@ typedef NS_ENUM(NSInteger, MenzenClientStatusDisplay) {
 // 128 letters, digits, dots, dashes and underscores. name: what the user sees
 // in Menzen's settings, up to 64 characters. Returns nil if either isn't
 // valid.
+//
+// The first process to register an identifier keeps it, matched by code
+// signing identifier, until the user removes the app. Menzen ignores another
+// process using it, or a fifth identifier from the same signing identifier,
+// and state stays MenzenClientStateUnavailable.
 - (nullable instancetype)initWithIdentifier:(NSString *)identifier name:(NSString *)name NS_DESIGNATED_INITIALIZER;
 - (instancetype)init NS_UNAVAILABLE;
 + (instancetype)new NS_UNAVAILABLE;

@@ -53,6 +53,7 @@ static void StopShowing(void) {
 ```
 
 - **identifier** names your app for good. Use reverse DNS that's yours (`com.example.mytweak`): up to 128 letters, digits, dots, dashes and underscores. Users allow apps by this identifier, so changing it makes them allow you again.
+- The first process to register an identifier keeps it until the user removes your app, so another program can't take it over. Menzen tells processes apart by their code signing identifier and shows it on your app's page as "Registered by …", so sign your binary with one users will recognize. If that identifier changes, users have to remove your app and allow it again. One signing identifier can register up to four apps. Menzen ignores a client it turns away, and its `state` stays `MenzenClientStateUnavailable`.
 - **name** is what users see in Menzen's settings, up to 64 characters. It's also the activity's heading when you leave `activity.name` empty.
 - The initializer returns `nil` if either one isn't valid.
 
@@ -78,7 +79,7 @@ Keep the client for as long as you want to show something. Your activity is clea
 
 Menzen trims texts, cuts them to 128 characters and leaves out empty ones. Discord shows `largeText` and the small picture only with a big picture, so Menzen drops them without one.
 
-Images must be public `https` links, since anyone who sees the profile can open them. Menzen leaves out links with a user name or password in them, or with a query item named like a token, key, auth, session, secret, password or signature. Discord downloads the image through its media proxy, so it has to be reachable from the internet.
+Images must be public `https` links, since anyone who sees the profile can open them. Menzen leaves out links with a user name, password or `#` fragment in them, or with a query item named like a token, key, auth, session, secret, password or signature. Discord downloads the image through its media proxy, so it has to be reachable from the internet.
 
 When the user turns on Privacy Mode, only `type`, `name` and the big picture show.
 
@@ -99,7 +100,7 @@ client.stateChangedHandler = ^(MenzenClientState state) {
 			// Menzen or Connected Apps is off.
 			break;
 		case MenzenClientStateUnavailable:
-			// Menzen isn't installed or can't be reached yet.
+			// Menzen isn't installed, can't be reached yet, or turned this client away.
 			break;
 	}
 };
@@ -111,7 +112,7 @@ If more than one allowed app has an activity, the one that sent last shows.
 
 ## Sandboxed processes
 
-Tweaks in App Store apps and in most system daemons run inside a sandbox that can't reach Menzen by default. Menzen ships a [libSandy](https://github.com/opa334/libSandy) profile for this, and `libmenzen` applies it for you before connecting. You don't need to do anything.
+Tweaks in App Store apps and in most system daemons run inside a sandbox that can't reach Menzen by default. Menzen ships a [libSandy](https://github.com/opa334/libSandy) profile for this, and `libmenzen` applies it for you before connecting.
 
 ## Optional Menzen
 

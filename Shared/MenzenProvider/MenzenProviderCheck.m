@@ -129,19 +129,21 @@ static void MenzenAlert(NSArray<NSString *> *missing, NSUInteger attempt) {
 		});
 	};
 
-	NSString *message = [NSString stringWithFormat:@"This version of %@ changed parts Menzen relies on, so Menzen probably can't show what you play in it until Menzen is updated. Reporting it helps get it fixed.\n\nMissing:\n%@", app, [missing componentsJoinedByString:@"\n"]];
-	UIAlertController *alert = [UIAlertController alertControllerWithTitle:[NSString stringWithFormat:@"Menzen may not work with %@ %@", app, version] message:message preferredStyle:UIAlertControllerStyleAlert];
-	[alert addAction:[UIAlertAction actionWithTitle:@"Report on GitHub" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+	NSString *message = [NSString stringWithFormat:MenzenLocalizedString(@"provider.this_version_of_x_changed_parts", @"This version of %@ changed parts Menzen relies on, so what you play in it may not show on Discord until Menzen is updated. Reporting it helps get it fixed."), app];
+	NSString *list = [NSString stringWithFormat:MenzenLocalizedString(@"provider.missing_x", @"Missing:\n%@"), [missing componentsJoinedByString:@"\n"]];
+	NSString *title = [NSString stringWithFormat:MenzenLocalizedString(@"provider.menzen_may_not_work_with_x_x", @"Menzen may not work with %1$@ %2$@"), app, version];
+	UIAlertController *alert = [UIAlertController alertControllerWithTitle:title message:[NSString stringWithFormat:@"%@\n\n%@", message, list] preferredStyle:UIAlertControllerStyleAlert];
+	[alert addAction:[UIAlertAction actionWithTitle:MenzenLocalizedString(@"common.report_on_github", @"Report on GitHub") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
 		seen();
 		[UIApplication.sharedApplication openURL:MenzenSupportReportURL(app, version, details) options:@{} completionHandler:nil];
 	}]];
 
-	[alert addAction:[UIAlertAction actionWithTitle:@"Copy Details" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+	[alert addAction:[UIAlertAction actionWithTitle:MenzenLocalizedString(@"common.copy_details", @"Copy Details") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
 		seen();
 		UIPasteboard.generalPasteboard.string = details;
 	}]];
 
-	[alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
+	[alert addAction:[UIAlertAction actionWithTitle:MenzenLocalizedString(@"common.ok", @"OK") style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
 		seen();
 	}]];
 

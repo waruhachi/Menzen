@@ -55,7 +55,7 @@
 "common.big_picture" = "Big Picture";
 /* Alert button. */
 "common.cancel" = "Cancel";
-/* Button on an app's details page that copies its support details for a bug report. */
+/* Button that copies an app's support details for a bug report, on its details page and in the alert the app shows when an update changed parts Menzen relies on. */
 "common.copy_details" = "Copy Details";
 /* Activity settings: row and field for heading text the person types. */
 "common.custom_heading" = "Custom Heading";
@@ -89,11 +89,13 @@
 "common.none" = "None";
 /* Value of a setting that's switched off. Keep it short. */
 "common.off" = "Off";
+/* Alert button that closes the alert. */
+"common.ok" = "OK";
 /* Value of a setting that's switched on. Keep it short. */
 "common.on" = "On";
 /* Activity type (as in "Playing a game"), used as a section header and a picker option. */
 "common.playing" = "Playing";
-/* Button that opens a bug report on GitHub. */
+/* Button that opens a bug report on GitHub, on an app's details page and in the alert the app shows when an update changed parts Menzen relies on. */
 "common.report_on_github" = "Report on GitHub";
 /* Row: the second line of text under the heading of a Discord activity. */
 "common.second_line" = "Second Line";
@@ -242,6 +244,13 @@
 "profile.nitro_classic" = "Nitro Classic";
 /* Discord profile badge name. Use Discord's own name for it in your language. */
 "profile.partner" = "Partner";
+
+/* Title of the alert an app shows when its update changed parts Menzen relies on. %1$@ is the app's name, %2$@ its version, such as 9.2. */
+"provider.menzen_may_not_work_with_x_x" = "Menzen may not work with %1$@ %2$@";
+/* In the same alert, before a list of technical names, one per line. Keep \n as it is; it starts a new line. %@ is the list. */
+"provider.missing_x" = "Missing:\n%@";
+/* Message of the same alert. %@ is the app's name. */
+"provider.this_version_of_x_changed_parts" = "This version of %@ changed parts Menzen relies on, so what you play in it may not show on Discord until Menzen is updated. Reporting it helps get it fixed.";
 
 /* Settings row that opens the page choosing what each line and picture of the activity shows. */
 "root.activity" = "Activity";

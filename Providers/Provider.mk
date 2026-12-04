@@ -41,7 +41,7 @@ endif
 # its path, and "../../" would climb out of it, so arm64 and arm64e would
 # share (and delete) one preprocessed file.
 _MENZEN_SHARED_DIR := $(abspath $(_MENZEN_PROVIDERS_DIR)../Shared/MenzenProvider)
-$(TWEAK_NAME)_FILES += $(wildcard $(TWEAK_NAME).x $(TWEAK_NAME).xm) $(wildcard $(_MENZEN_SHARED_DIR)/*.x $(_MENZEN_SHARED_DIR)/*.m)
+$(TWEAK_NAME)_FILES += $(wildcard $(TWEAK_NAME).x $(TWEAK_NAME).xm) $(wildcard $(_MENZEN_SHARED_DIR)/*.x $(_MENZEN_SHARED_DIR)/*.m) $(abspath $(_MENZEN_PROVIDERS_DIR)../Shared/MenzenLocalization/MenzenLocalization.m)
 $(TWEAK_NAME)_FRAMEWORKS += Foundation MediaPlayer UIKit
 $(TWEAK_NAME)_CFLAGS += -fobjc-arc -DMENZEN_VERSION='"$(MENZEN_VERSION)"'
 

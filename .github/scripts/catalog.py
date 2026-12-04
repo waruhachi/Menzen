@@ -137,9 +137,6 @@ def link_works(url):
 		return False
 
 
-# MARK: - Catalog files
-
-
 def load_catalog(folder):
 	"""Every app in a catalog checkout, each entry with its kind."""
 	apps = {}
@@ -198,9 +195,6 @@ def write_stage(out, apps, remove=()):
 		json.dump({"apps": apps, "remove": sorted(remove)}, file, indent="\t", sort_keys=True, ensure_ascii=False)
 
 
-# MARK: - charts
-
-
 def chart_ids(country, chart, genre):
 	data = fetch_json(f"https://itunes.apple.com/{country}/rss/{chart}/limit=100/genre={genre}/json")
 	entries = ((data or {}).get("feed") or {}).get("entry") or []
@@ -251,9 +245,6 @@ def run_charts(args):
 	remove += [bundle_id for bundle_id, app in existing.items() if bundle_id not in seen and not link_works(app["icon"])]
 	write_stage(args.out, staged, remove)
 	log(f"staged {len(staged)} new or changed apps, {len(remove)} to remove")
-
-
-# MARK: - request
 
 
 def requested_app(body):
@@ -328,9 +319,6 @@ def run_reply(args):
 	with open(args.comment, "w") as file:
 		file.write(message + "\n")
 	print(reason or "")
-
-
-# MARK: - merge
 
 
 def run_merge(args):

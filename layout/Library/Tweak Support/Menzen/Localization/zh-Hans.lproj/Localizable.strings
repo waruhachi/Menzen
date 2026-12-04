@@ -46,7 +46,7 @@
 "common.big_picture" = "大图";
 /* Alert button. */
 "common.cancel" = "取消";
-/* Button on an app's details page that copies its support details for a bug report. */
+/* Button that copies an app's support details for a bug report, on its details page and in the alert the app shows when an update changed parts Menzen relies on. */
 "common.copy_details" = "复制详细信息";
 /* Activity settings: row and field for heading text the person types. */
 "common.custom_heading" = "自定义标题";
@@ -78,7 +78,7 @@
 "common.on" = "开启";
 /* Activity type (as in "Playing a game"), used as a section header and a picker option. */
 "common.playing" = "正在游玩";
-/* Button that opens a bug report on GitHub. */
+/* Button that opens a bug report on GitHub, on an app's details page and in the alert the app shows when an update changed parts Menzen relies on. */
 "common.report_on_github" = "去 GitHub 反馈";
 /* Row: the second line of text under the heading of a Discord activity. */
 "common.second_line" = "第二行";
@@ -144,8 +144,6 @@
 "image.small_picture" = "小图";
 /* Problem with a picture link: it downloaded but isn't a readable image. */
 "image.the_image_couldn_t_be_read" = "无法读取图片。";
-/* Problem with a picture link. Keep https:// as it is. */
-"image.the_link_has_to_start_with" = "链接必须以 https:// 开头，且不能包含令牌、密钥或密码。";
 /* Problem with a picture link: it points to a web page, not an image file. */
 "image.the_link_isn_t_an_image" = "该链接并非图片链接。请使用图片本身的链接，而非图片所在网页的链接。";
 /* Problem with a picture link. %ld is an HTTP status code, such as 404. */

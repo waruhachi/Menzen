@@ -14,9 +14,9 @@ MENZEN_VERSION := $(shell sed -n 's/^Version: *//p' ../layout/DEBIAN/control)
 $(TOOL_NAME)_CFLAGS = -fobjc-arc -IDiscordSDK/Headers -DMENZEN_VERSION='"$(MENZEN_VERSION)"'
 $(TOOL_NAME)_CCFLAGS = -std=gnu++17
 $(TOOL_NAME)_LDFLAGS = "-F../layout/$(DISCORD_SDK_DIR)" -framework discord_partner_sdk
-# Installed at <jbroot>/usr/libexec, the SDK at <jbroot>/$(DISCORD_SDK_DIR),
-# whatever kind of jailbreak it is.
 $(TOOL_NAME)_LDFLAGS += -Xlinker -rpath -Xlinker "@executable_path/../../$(DISCORD_SDK_DIR)"
+# The SDK links the system's Swift CoreMedia library through @rpath.
+$(TOOL_NAME)_LDFLAGS += -Xlinker -rpath -Xlinker /usr/lib/swift
 $(TOOL_NAME)_FRAMEWORKS = Foundation Security MobileCoreServices
 $(TOOL_NAME)_PRIVATE_FRAMEWORKS = DoNotDisturb
 $(TOOL_NAME)_CODESIGN_FLAGS = -Sentitlements.plist

@@ -1,7 +1,5 @@
 #import "MenzenImageCheck.h"
 
-static NSTimeInterval const MenzenImageCheckTimeout = 15;
-
 // A button's link only has to load; an image's has to be one Discord shows.
 static void MenzenCheckLinkFor(NSString *link, BOOL image, void (^completion)(NSString *problem)) {
 	void (^finish)(NSString *) = ^(NSString *problem) {
@@ -10,23 +8,31 @@ static void MenzenCheckLinkFor(NSString *link, BOOL image, void (^completion)(NS
 		});
 	};
 
-	if (!MenzenCustomURLIsAllowed(link)) {
-		finish(MenzenLocalizedString(@"image.the_link_has_to_start_with", @"The link has to start with https:// and can't contain a token, key or password."));
+	NSURL *url = MenzenCustomURLIsAllowed(link) ? [NSURL URLWithString:link] : nil;
+
+	if (!url) {
+		finish(MenzenLocalizedString(@"image.the_link_has_to_start_with", @"The link has to start with https:// and can't contain a #, a token, a key or a password."));
 		return;
 	}
 
-	NSURLSessionConfiguration *configuration = NSURLSessionConfiguration.ephemeralSessionConfiguration;
-	configuration.timeoutIntervalForRequest = MenzenImageCheckTimeout;
-	configuration.timeoutIntervalForResource = MenzenImageCheckTimeout;
-	NSURLSession *session = [NSURLSession sessionWithConfiguration:configuration];
-	[[session dataTaskWithURL:[NSURL URLWithString:link] completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
-		[session finishTasksAndInvalidate];
-
-		if (error) {
-			finish([NSString stringWithFormat:MenzenLocalizedString(@"image.it_couldn_t_be_loaded_x", @"It couldn't be loaded: %@"), error.localizedDescription]);
+	MenzenDownloadLink(url, image, MenzenImageMaxBytes, ^(MenzenLinkDownload *download) {
+		// A button opens its own link, so where it leads isn't fetched here.
+		if (download.redirectRefused && !image) {
+			finish(nil);
 			return;
 		}
 
+		if (download.redirectRefused) {
+			finish(MenzenLocalizedString(@"image.the_link_redirects_to_one", @"The link redirects to one that doesn't start with https://, or that contains a #, a token, a key or a password."));
+			return;
+		}
+
+		if (download.error) {
+			finish([NSString stringWithFormat:MenzenLocalizedString(@"image.it_couldn_t_be_loaded_x", @"It couldn't be loaded: %@"), download.error.localizedDescription]);
+			return;
+		}
+
+		NSURLResponse *response = download.response;
 		NSInteger status = [response isKindOfClass:NSHTTPURLResponse.class] ? ((NSHTTPURLResponse *)response).statusCode : 0;
 
 		if (status < 200 || status >= 300) {
@@ -52,12 +58,13 @@ static void MenzenCheckLinkFor(NSString *link, BOOL image, void (^completion)(NS
 		}
 
 		// WebP decodes on iOS 14 and later, AVIF only from iOS 16; before
-		// that, Discord can still show it.
-		BOOL decodable = ![type isEqualToString:@"image/avif"];
-		if (@available(iOS 16, *)) decodable = YES;
+		// that, Discord can still show it. One too big to check here is left
+		// to Discord too.
+		BOOL decodable = ![type isEqualToString:@"image/avif"] && !download.tooBig;
+		if (@available(iOS 16, *)) decodable = !download.tooBig;
 
-		finish(!decodable || [UIImage imageWithData:data] ? nil : MenzenLocalizedString(@"image.the_image_couldn_t_be_read", @"The image couldn't be read."));
-	}] resume];
+		finish(!decodable || MenzenDecodeImage(download.data) ? nil : MenzenLocalizedString(@"image.the_image_couldn_t_be_read", @"The image couldn't be read."));
+	});
 }
 
 void MenzenCheckImageLink(NSString *link, void (^completion)(NSString *problem)) {

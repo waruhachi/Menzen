@@ -31,98 +31,9 @@ static void MenzenLoadAssetURL(NSString *key, void (^completion)(NSString *urlSt
 	}] resume];
 }
 
-// Links in the preview can come from Connected Apps, so the download and the
-// decoded picture are kept small enough not to strain Settings.
-static NSUInteger const MenzenImageMaxBytes = 8 * 1024 * 1024;
 static CGFloat const MenzenImageMaxPixels = 1024;
-static NSTimeInterval const MenzenImageTimeout = 15;
 
-// Downloads are stopped as soon as they pass the limit, rather than held in
-// memory until they finish, and redirects must lead to a link the preview
-// would load itself.
-@interface MenzenImageDownloader : NSObject <NSURLSessionDataDelegate>
-- (void)loadURL:(NSURL *)url completion:(void (^)(NSData *data))completion;
-@end
-
-@implementation MenzenImageDownloader {
-	NSURLSession *_session;
-	NSMutableDictionary<NSNumber *, NSMutableData *> *_data;
-	NSMutableDictionary<NSNumber *, void (^)(NSData *)> *_completions;
-}
-
-+ (instancetype)sharedDownloader {
-	static MenzenImageDownloader *downloader;
-	static dispatch_once_t once;
-	dispatch_once(&once, ^{
-		downloader = [self new];
-	});
-
-	return downloader;
-}
-
-- (instancetype)init {
-	if ((self = [super init])) {
-		NSURLSessionConfiguration *configuration = NSURLSessionConfiguration.ephemeralSessionConfiguration;
-		configuration.timeoutIntervalForRequest = MenzenImageTimeout;
-		configuration.timeoutIntervalForResource = MenzenImageTimeout;
-
-		NSOperationQueue *queue = [NSOperationQueue new];
-		queue.maxConcurrentOperationCount = 1;
-
-		_session = [NSURLSession sessionWithConfiguration:configuration delegate:self delegateQueue:queue];
-		_data = [NSMutableDictionary dictionary];
-		_completions = [NSMutableDictionary dictionary];
-	}
-
-	return self;
-}
-
-- (void)loadURL:(NSURL *)url completion:(void (^)(NSData *data))completion {
-	NSURLSessionDataTask *task = [_session dataTaskWithURL:url];
-
-	[_session.delegateQueue addOperationWithBlock:^{
-		self->_data[@(task.taskIdentifier)] = [NSMutableData data];
-		self->_completions[@(task.taskIdentifier)] = [completion copy];
-		[task resume];
-	}];
-}
-
-- (void)URLSession:(NSURLSession *)session dataTask:(NSURLSessionDataTask *)dataTask didReceiveResponse:(NSURLResponse *)response completionHandler:(void (^)(NSURLSessionResponseDisposition))completionHandler {
-	BOOL tooBig = response.expectedContentLength > (long long)MenzenImageMaxBytes;
-	completionHandler(tooBig ? NSURLSessionResponseCancel : NSURLSessionResponseAllow);
-}
-
-- (void)URLSession:(NSURLSession *)session dataTask:(NSURLSessionDataTask *)dataTask didReceiveData:(NSData *)data {
-	NSMutableData *received = _data[@(dataTask.taskIdentifier)];
-
-	if (received.length + data.length > MenzenImageMaxBytes) {
-		[_data removeObjectForKey:@(dataTask.taskIdentifier)];
-		[dataTask cancel];
-
-		return;
-	}
-
-	[received appendData:data];
-}
-
-- (void)URLSession:(NSURLSession *)session task:(NSURLSessionTask *)task willPerformHTTPRedirection:(NSHTTPURLResponse *)response newRequest:(NSURLRequest *)request completionHandler:(void (^)(NSURLRequest *))completionHandler {
-	completionHandler(MenzenCustomURLIsAllowed(request.URL.absoluteString) ? request : nil);
-}
-
-- (void)URLSession:(NSURLSession *)session task:(NSURLSessionTask *)task didCompleteWithError:(NSError *)error {
-	NSNumber *key = @(task.taskIdentifier);
-	NSData *data = error ? nil : _data[key];
-	void (^completion)(NSData *) = _completions[key];
-
-	[_data removeObjectForKey:key];
-	[_completions removeObjectForKey:key];
-
-	if (completion) completion(data);
-}
-
-@end
-
-static UIImage *MenzenDecodeImage(NSData *data) {
+UIImage *MenzenDecodeImage(NSData *data) {
 	if (!data.length || data.length > MenzenImageMaxBytes) return nil;
 
 	CGImageSourceRef source = CGImageSourceCreateWithData((__bridge CFDataRef)data, NULL);
@@ -174,13 +85,13 @@ void MenzenLoadImage(NSString *urlString, void (^completion)(UIImage *image)) {
 		return;
 	}
 
-	[MenzenImageDownloader.sharedDownloader loadURL:url completion:^(NSData *data) {
-		UIImage *image = MenzenDecodeImage(data);
+	MenzenDownloadLink(url, YES, MenzenImageMaxBytes, ^(MenzenLinkDownload *download) {
+		UIImage *image = MenzenDecodeImage(download.data);
 		if (image) [cache setObject:image forKey:urlString];
 		dispatch_async(dispatch_get_main_queue(), ^{
 			completion(image);
 		});
-	}];
+	});
 }
 
 void MenzenSetImage(UIImageView *imageView, NSString *urlString) {

@@ -191,8 +191,8 @@
 "image.small_picture" = "Small picture";
 /* Problem with a picture link: it downloaded but isn't a readable image. */
 "image.the_image_couldn_t_be_read" = "The image couldn't be read.";
-/* Problem with a picture link. Keep https:// as it is. */
-"image.the_link_has_to_start_with" = "The link has to start with https:// and can't contain a token, key or password.";
+/* Problem with a picture link. Keep https:// and the # sign as they are; # stands for the part of a link that starts with it. */
+"image.the_link_has_to_start_with" = "The link has to start with https:// and can't contain a #, a token, a key or a password.";
 /* Problem with a picture link: it points to a web page, not an image file. */
 "image.the_link_isn_t_an_image" = "The link isn't an image. Use the image's own link, not the page it's on.";
 /* Problem with a picture link. %ld is an HTTP status code, such as 404. */

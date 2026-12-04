@@ -46,7 +46,7 @@
 "common.big_picture" = "Imagine Mică";
 /* Alert button. */
 "common.cancel" = "Anulează";
-/* Button on an app's details page that copies its support details for a bug report. */
+/* Button that copies an app's support details for a bug report, on its details page and in the alert the app shows when an update changed parts Menzen relies on. */
 "common.copy_details" = "Copiază Detalii";
 /* Activity settings: row and field for heading text the person types. */
 "common.custom_heading" = "Titlu Personalizat";
@@ -78,7 +78,7 @@
 "common.on" = "Pornit";
 /* Activity type (as in "Playing a game"), used as a section header and a picker option. */
 "common.playing" = "Jucare";
-/* Button that opens a bug report on GitHub. */
+/* Button that opens a bug report on GitHub, on an app's details page and in the alert the app shows when an update changed parts Menzen relies on. */
 "common.report_on_github" = "Reportează pe GitHub";
 /* Row: the second line of text under the heading of a Discord activity. */
 "common.second_line" = "Al doilea Rând";

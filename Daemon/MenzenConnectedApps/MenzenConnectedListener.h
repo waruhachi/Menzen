@@ -19,4 +19,5 @@
 // Its open connections stop counting as it, so it comes back once it connects
 // again.
 - (void)removeApp:(NSString *)identifier;
+- (void)disallowAllApps;
 @end

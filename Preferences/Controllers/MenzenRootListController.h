@@ -4,6 +4,7 @@
 #import <Preferences/PSTableCell.h>
 #import <UIKit/UIKit.h>
 
+#import "../../Shared/MenzenConnectedApps.h"
 #import "../../Shared/MenzenCustomActivity.h"
 #import "../../Shared/MenzenLocalization/MenzenLocalization.h"
 #import "../../Shared/MenzenSettings.h"

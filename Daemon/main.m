@@ -72,6 +72,10 @@ int main(int argc, char *argv[]) {
 			[connected removeApp:identifier];
 		};
 
+		service.disallowConnectedAppsHandler = ^{
+			[connected disallowAllApps];
+		};
+
 		appCatalog.changedHandler = ^{
 			[presence appCatalogChanged];
 		};

@@ -434,10 +434,13 @@ static void MenzenRootSettingsChanged(CFNotificationCenterRef center, void *obse
 	[self presentViewController:alert animated:YES completion:nil];
 }
 
+// menzend keeps the Connected Apps lists, and turns off every allowed app.
 - (void)resetSettings {
+	[self.service disallowConnectedAppsWithReply:^{}];
+
 	CFStringRef domain = (__bridge CFStringRef)MenzenSettingsDomain;
 	NSMutableArray *keys = [CFBridgingRelease(CFPreferencesCopyKeyList(domain, MenzenSettingsUser(), kCFPreferencesAnyHost)) mutableCopy];
-	[keys removeObject:MenzenSettingCustomPresets];
+	[keys removeObjectsInArray:@[MenzenSettingCustomPresets, MenzenSettingConnectedApps, MenzenSettingConnectedAllowed, MenzenSettingConnectedRequests]];
 	if (keys.count) CFPreferencesSetMultiple(NULL, (__bridge CFArrayRef)keys, domain, MenzenSettingsUser(), kCFPreferencesAnyHost);
 	CFPreferencesSynchronize(domain, MenzenSettingsUser(), kCFPreferencesAnyHost);
 	MenzenPostDarwinNotification(CFSTR(MenzenSettingsChangedNotification));

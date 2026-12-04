@@ -21,6 +21,7 @@
 @property (nonatomic, copy) void (^refreshHandler)(void);
 @property (nonatomic, copy) void (^setConnectedAppHandler)(NSString *identifier, NSString *process, BOOL allowed);
 @property (nonatomic, copy) void (^removeConnectedAppHandler)(NSString *identifier);
+@property (nonatomic, copy) void (^disallowConnectedAppsHandler)(void);
 @property (nonatomic, strong) MenzenAppChecker *appChecker;
 @property (nonatomic, strong) MenzenAppCatalog *appCatalog;
 - (void)start;

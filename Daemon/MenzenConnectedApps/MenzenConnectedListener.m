@@ -385,6 +385,12 @@ static MenzenActivity *MenzenConnectedActivity(NSDictionary *info, NSString *app
 	[self showLatest];
 }
 
+- (void)disallowAllApps {
+	if (!self.approvals.count || ![self saveApprovals:@{}]) return;
+
+	[self settingsChanged];
+}
+
 - (void)session:(MenzenConnectedSession *)session setActivity:(NSDictionary *)activity {
 	if (!session.identifier) return;
 

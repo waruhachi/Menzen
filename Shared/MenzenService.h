@@ -77,6 +77,7 @@ static uint64_t const MenzenApplicationId = 1564329461036617748ULL;
 // process is the signing identifier Settings showed for the app.
 - (void)setConnectedApp:(NSString *)identifier process:(NSString *)process allowed:(BOOL)allowed reply:(void (^)(void))reply;
 - (void)removeConnectedApp:(NSString *)identifier reply:(void (^)(void))reply;
+- (void)disallowConnectedAppsWithReply:(void (^)(void))reply;
 @end
 
 static inline NSString *MenzenCallbackScheme(void) {

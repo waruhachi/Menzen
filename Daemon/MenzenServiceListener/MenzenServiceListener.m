@@ -222,6 +222,13 @@ static NSString *MenzenSettingsApp(NSXPCConnection *connection) {
 	});
 }
 
+- (void)disallowConnectedAppsWithReply:(void (^)(void))reply {
+	dispatch_async(dispatch_get_main_queue(), ^{
+		if (self.disallowConnectedAppsHandler) self.disallowConnectedAppsHandler();
+		reply();
+	});
+}
+
 - (void)signOutWithReply:(void (^)(void))reply {
 	dispatch_async(dispatch_get_main_queue(), ^{
 		[self resetDeviceSignInWait];

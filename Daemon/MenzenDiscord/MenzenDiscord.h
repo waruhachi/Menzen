@@ -80,18 +80,11 @@ typedef NS_ENUM(NSInteger, MenzenStatusDisplay) {
 // an error means the code expired.
 - (void)beginDeviceSignInWithCodeHandler:(void (^)(NSURL *verificationURL, NSString *userCode, NSString *error))codeHandler completion:(void (^)(BOOL signedIn, NSString *error))completion;
 - (void)cancelDeviceSignIn;
-- (void)signOut;
+- (void)signOutWithCompletion:(void (^)(MenzenSignOutResult result))completion;
 
 - (void)refreshProfileIfStale;
 - (void)refreshProfileWithCompletion:(void (^)(void))completion;
 @end
-
-typedef NS_ENUM(NSInteger, MenzenSignOutResult) {
-	MenzenSignOutDone = 0,
-	MenzenSignOutNotDeleted = 1,
-	// The tokens are gone, but Discord didn't confirm it ended the grant.
-	MenzenSignOutNotRevoked = 2,
-};
 
 // What Sign Out does, without a running daemon: deletes the stored tokens and
 // revokes them, for when the package is removed. Waits at most timeout for

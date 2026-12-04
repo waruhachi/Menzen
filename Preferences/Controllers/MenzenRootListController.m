@@ -405,14 +405,25 @@ static void MenzenRootSettingsChanged(CFNotificationCenterRef center, void *obse
 	[self refreshStatus];
 }
 
+- (NSString *)messageForSignOutResult:(MenzenSignOutResult)result {
+	switch (result) {
+		case MenzenSignOutDone:
+			return nil;
+		case MenzenSignOutNotRevoked:
+			return MenzenLocalizedString(@"root.signed_out_on_this_device_but", @"Signed out on this device, but Discord couldn't be reached. To end the sign-in there too, remove Menzen under Authorized Apps in Discord's settings.");
+		default:
+			return MenzenLocalizedString(@"root.menzen_couldn_t_delete_the_sign", @"Menzen couldn't delete the sign-in from this device, so it may come back after a restart. Sign out again, or remove Menzen under Authorized Apps in Discord's settings.");
+	}
+}
+
 - (void)confirmSignOut {
 	UIAlertController *alert = [UIAlertController alertControllerWithTitle:MenzenLocalizedString(@"root.sign_out_of_discord", @"Sign Out of Discord?") message:MenzenLocalizedString(@"root.menzen_will_stop_showing_your", @"Menzen will stop showing your activity on Discord.") preferredStyle:UIAlertControllerStyleAlert];
 	[alert addAction:[UIAlertAction actionWithTitle:MenzenLocalizedString(@"common.cancel", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
 	__weak typeof(self) weakSelf = self;
 	[alert addAction:[UIAlertAction actionWithTitle:MenzenLocalizedString(@"root.sign_out", @"Sign Out") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
-		[weakSelf.service signOutWithReply:^{
+		[weakSelf.service signOutWithReply:^(MenzenSignOutResult result) {
 			dispatch_async(dispatch_get_main_queue(), ^{
-				[weakSelf finishWithMessage:nil];
+				[weakSelf finishWithMessage:[weakSelf messageForSignOutResult:result]];
 			});
 		}];
 	}]];

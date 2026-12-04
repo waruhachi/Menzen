@@ -31,6 +31,10 @@ static NSTimeInterval const MenzenPublishDelay = 1;
 // rejected. Waiting updates collapse into the latest one.
 static NSUInteger const MenzenPublishLimit = 4;
 static NSTimeInterval const MenzenPublishWindow = 20;
+
+// How long Settings waits to hear whether Discord ended the grant.
+static NSTimeInterval const MenzenRevokeTimeout = 10;
+
 // Pulling to refresh more often than this reuses the profile just fetched.
 static NSTimeInterval const MenzenProfileMinAge = 10;
 // How often callbacks run while an answer is expected, for how long after
@@ -590,9 +594,9 @@ static NSDictionary *MenzenActivityInfo(MenzenActivity *activity) {
 	return nil;
 }
 
-- (void)signOut {
-	NSDictionary *tokens = MenzenKeychainLoadTokens(NULL);
-	MenzenKeychainDeleteTokens();
+- (void)signOutWithCompletion:(void (^)(MenzenSignOutResult result))completion {
+	NSDictionary *tokens = [self currentTokens];
+	BOOL deleted = MenzenKeychainDeleteTokens() == errSecSuccess;
 
 	[_deviceSignIn cancel];
 	_pendingVerifier = nil;
@@ -625,15 +629,33 @@ static NSDictionary *MenzenActivityInfo(MenzenActivity *activity) {
 	[self expectCallbacks];
 	_client->Disconnect();
 
+	[self accountStatusChanged];
+
 	// Revoking the refresh token ends the whole grant, so Discord forgets
 	// the access token too.
 	NSString *token = tokens[MenzenTokensRefreshTokenKey] ?: tokens[MenzenTokensAccessTokenKey];
 
-	if ([token isKindOfClass:NSString.class] && token.length) {
-		_client->RevokeToken(_applicationId, MenzenStdString(token), [](discordpp::ClientResult) {});
+	if (![token isKindOfClass:NSString.class] || !token.length) {
+		completion(deleted ? MenzenSignOutDone : MenzenSignOutNotDeleted);
+		return;
 	}
 
-	[self accountStatusChanged];
+	__block BOOL answered = NO;
+	void (^finish)(BOOL) = ^(BOOL revoked) {
+		if (answered) return;
+
+		answered = YES;
+		if (!deleted) completion(MenzenSignOutNotDeleted);
+		else completion(revoked ? MenzenSignOutDone : MenzenSignOutNotRevoked);
+	};
+
+	_client->RevokeToken(_applicationId, MenzenStdString(token), [finish](discordpp::ClientResult result) {
+		finish(result.Successful());
+	});
+
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(MenzenRevokeTimeout * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+		finish(NO);
+	});
 }
 
 - (BOOL)saveAccessToken:(NSString *)accessToken refreshToken:(NSString *)refreshToken expiresIn:(NSTimeInterval)expiresIn {

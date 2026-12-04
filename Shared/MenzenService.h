@@ -62,6 +62,13 @@ static uint64_t const MenzenApplicationId = 1564329461036617748ULL;
 #define MenzenGameListedKey @"listed"
 #define MenzenGameIconURLKey @"iconURL"
 
+typedef NS_ENUM(NSInteger, MenzenSignOutResult) {
+	MenzenSignOutDone = 0,
+	MenzenSignOutNotDeleted = 1,
+	// The tokens are gone, but Discord didn't confirm it ended the grant.
+	MenzenSignOutNotRevoked = 2,
+};
+
 @protocol MenzenService
 - (void)statusWithReply:(void (^)(NSDictionary<NSString *, id> *status))reply;
 - (void)refreshWithReply:(void (^)(void))reply;
@@ -70,7 +77,7 @@ static uint64_t const MenzenApplicationId = 1564329461036617748ULL;
 - (void)beginSignInOnOtherDeviceWithReply:(void (^)(NSURL *verificationURL, NSString *userCode, NSString *error))reply;
 - (void)waitForSignInOnOtherDeviceWithReply:(void (^)(BOOL signedIn, NSString *error))reply;
 - (void)cancelSignInOnOtherDevice;
-- (void)signOutWithReply:(void (^)(void))reply;
+- (void)signOutWithReply:(void (^)(MenzenSignOutResult result))reply;
 - (void)checkAppWithBundleIdentifier:(NSString *)bundleIdentifier;
 - (void)gamesWithReply:(void (^)(NSArray<NSDictionary<NSString *, id> *> *games))reply;
 - (void)appIconsWithReply:(void (^)(NSDictionary<NSString *, NSString *> *icons))reply;

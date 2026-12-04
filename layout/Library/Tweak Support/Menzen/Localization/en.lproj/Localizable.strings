@@ -277,6 +277,8 @@
 "root.keep_showing" = "Keep Showing";
 /* Settings row that opens what shows under the person's name in Discord's member list. */
 "root.member_list" = "Member List";
+/* Note under the sign-in button when signing out couldn't delete the saved sign-in from the device. Use the name Discord gives its Authorized Apps settings page in your language. */
+"root.menzen_couldn_t_delete_the_sign" = "Menzen couldn't delete the sign-in from this device, so it may come back after a restart. Sign out again, or remove Menzen under Authorized Apps in Discord's settings.";
 /* Error at the top of Settings when Menzen's background process isn't running. */
 "root.menzen_s_background_service_isn_t" = "Menzen's background service isn't running. Try reinstalling Menzen.";
 /* Sign Out alert message. */
@@ -305,6 +307,8 @@
 "root.sign_out_and_back_in_to" = "Sign out and back in to show your badges, banner and Nitro.";
 /* Sign Out alert title. */
 "root.sign_out_of_discord" = "Sign Out of Discord?";
+/* Note under the sign-in button after signing out when Discord couldn't be reached to end the sign-in. Use the name Discord gives its Authorized Apps settings page in your language. */
+"root.signed_out_on_this_device_but" = "Signed out on this device, but Discord couldn't be reached. To end the sign-in there too, remove Menzen under Authorized Apps in Discord's settings.";
 /* Sign-in button while signing in. */
 "root.signing_in" = "Signing In…";
 /* Settings section header for where activity comes from. */

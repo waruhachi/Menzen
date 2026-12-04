@@ -229,11 +229,10 @@ static NSString *MenzenSettingsApp(NSXPCConnection *connection) {
 	});
 }
 
-- (void)signOutWithReply:(void (^)(void))reply {
+- (void)signOutWithReply:(void (^)(MenzenSignOutResult result))reply {
 	dispatch_async(dispatch_get_main_queue(), ^{
 		[self resetDeviceSignInWait];
-		[self->_discord signOut];
-		reply();
+		[self->_discord signOutWithCompletion:reply];
 	});
 }
 

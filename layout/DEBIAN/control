@@ -2,7 +2,7 @@ Package: moe.waru.menzen
 Name: Menzen
 Version: 1.0.0
 Architecture: iphoneos-arm
-Description: Discord RPC on iOS
+Description: Bring Discord Rich Presence to iOS.
 Maintainer: waruhachi
 Author: waruhachi
 Section: Tweaks

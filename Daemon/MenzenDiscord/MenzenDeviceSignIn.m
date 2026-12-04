@@ -1,5 +1,6 @@
 #import "MenzenDeviceSignIn.h"
 
+typedef void (^MenzenDeviceSignInCodeHandler)(NSURL *verificationURL, NSString *userCode, NSString *error);
 typedef void (^MenzenDeviceSignInCompletion)(NSString *accessToken, NSString *refreshToken, NSTimeInterval expiresIn, NSString *error);
 
 static NSString *const MenzenDeviceAuthorizeURL = @"https://discord.com/api/v10/oauth2/device/authorize";
@@ -45,6 +46,7 @@ static NSTimeInterval MenzenJSONSeconds(NSDictionary *json, NSString *key, NSTim
 	NSDate *_expiry;
 	NSUInteger _unexpectedErrors;
 	MenzenDeviceSignInCompletion _completion;
+	MenzenDeviceSignInCodeHandler _codeHandler;
 }
 
 - (instancetype)initWithApplicationId:(uint64_t)applicationId scopes:(NSString *)scopes {
@@ -57,13 +59,17 @@ static NSTimeInterval MenzenJSONSeconds(NSDictionary *json, NSString *key, NSTim
 	return self;
 }
 
-- (void)startWithCodeHandler:(void (^)(NSURL *, NSString *, NSString *))codeHandler completion:(MenzenDeviceSignInCompletion)completion {
+- (void)startWithCodeHandler:(MenzenDeviceSignInCodeHandler)codeHandler completion:(MenzenDeviceSignInCompletion)completion {
 	[self cancel];
+	_codeHandler = [codeHandler copy];
 	NSUInteger generation = _generation;
 	__weak typeof(self) weakSelf = self;
 	[self post:MenzenDeviceAuthorizeURL fields:@{@"client_id": _clientId, @"scope": _scopes} completion:^(NSInteger statusCode, NSDictionary *json) {
 		typeof(self) strongSelf = weakSelf;
 		if (!strongSelf || generation != strongSelf->_generation) return;
+
+		MenzenDeviceSignInCodeHandler handler = strongSelf->_codeHandler;
+		strongSelf->_codeHandler = nil;
 
 		NSString *deviceCode = MenzenJSONString(json, @"device_code");
 		NSString *userCode = MenzenJSONString(json, @"user_code");
@@ -71,7 +77,7 @@ static NSTimeInterval MenzenJSONSeconds(NSDictionary *json, NSString *key, NSTim
 		NSURL *verificationURL = page ? [NSURL URLWithString:page] : nil;
 
 		if (!deviceCode || !userCode || ![verificationURL.scheme isEqualToString:@"https"]) {
-			codeHandler(nil, nil, MenzenLocalizedString(@"signin.error.discord_couldn_t_start_the_sign", @"Discord couldn't start the sign-in. Try again."));
+			handler(nil, nil, MenzenLocalizedString(@"signin.error.discord_couldn_t_start_the_sign", @"Discord couldn't start the sign-in. Try again."));
 			return;
 		}
 
@@ -80,15 +86,21 @@ static NSTimeInterval MenzenJSONSeconds(NSDictionary *json, NSString *key, NSTim
 		strongSelf->_expiry = [NSDate dateWithTimeIntervalSinceNow:MenzenJSONSeconds(json, @"expires_in", MenzenDefaultCodeLifetime)];
 		strongSelf->_unexpectedErrors = 0;
 		strongSelf->_completion = completion;
-		codeHandler(verificationURL, userCode, nil);
+		handler(verificationURL, userCode, nil);
 		[strongSelf schedulePoll];
 	}];
 }
 
+// A code request that's cancelled or replaced before Discord answers still
+// gets its one reply, without a code.
 - (void)cancel {
+	MenzenDeviceSignInCodeHandler codeHandler = _codeHandler;
+	_codeHandler = nil;
 	_generation++;
 	_deviceCode = nil;
 	_completion = nil;
+
+	if (codeHandler) codeHandler(nil, nil, nil);
 }
 
 - (void)schedulePoll {

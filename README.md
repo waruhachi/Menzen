@@ -79,7 +79,7 @@ Thanks to everyone who translates Menzen:
 </table>
 <!-- CROWDIN-CONTRIBUTORS-END -->
 
-Menzen is open source under the [GNU GPLv3 license](LICENSE). You can explore the code, contribute improvements, or [report an issue](https://github.com/waruhachi/Menzen/issues).
+Menzen is open source under the [GNU GPLv3 license](LICENSE). Pull requests are welcome, and so are [issue reports](https://github.com/waruhachi/Menzen/issues).
 
 ## Support development
 

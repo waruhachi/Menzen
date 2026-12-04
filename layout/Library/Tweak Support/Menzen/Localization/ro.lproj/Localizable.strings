@@ -156,8 +156,6 @@
 "image.small_picture" = "Imagine Mică";
 /* Problem with a picture link: it downloaded but isn't a readable image. */
 "image.the_image_couldn_t_be_read" = "Imaginea nu a putut fi citită.";
-/* Problem with a picture link. Keep https:// as it is. */
-"image.the_link_has_to_start_with" = "Linkul trebuie să înceapă cu https:// și nu poate conține un token, cheie sau parolă.";
 /* Problem with a picture link: it points to a web page, not an image file. */
 "image.the_link_isn_t_an_image" = "Linkul nu este o imagine. Utilizează linkul imaginii proprii, nu pagina pe care e.";
 /* Problem with a picture link. %ld is an HTTP status code, such as 404. */

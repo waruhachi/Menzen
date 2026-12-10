@@ -126,6 +126,35 @@ static void MenzenAppPrivacySettingsChanged(CFNotificationCenterRef center, void
 	CFNotificationCenterRemoveObserver(CFNotificationCenterGetDarwinNotifyCenter(), (__bridge void *)self, CFSTR(MenzenSettingsChangedNotification), NULL);
 }
 
+// Loading the view drops the actions added before it.
+- (void)viewDidLoad {
+	[super viewDidLoad];
+	[self reloadActions];
+}
+
+// The list is only rebuilt before it opens: rebuilt while open, from an
+// action's handler, it stops showing.
+- (void)willTransitionToExpandedContentMode:(BOOL)expanded {
+	if (expanded) [self reloadActions];
+	[super willTransitionToExpandedContentMode:expanded];
+}
+
+- (void)didTransitionToExpandedContentMode:(BOOL)expanded {
+	[super didTransitionToExpandedContentMode:expanded];
+	[self fitButtonCornerRadius];
+}
+
+// Expanded on iOS 26, the button moves into the header at 48 points but keeps
+// a 42 point corner radius, which bends its selected background into a diamond.
+// Collapsing sets the compact radius again.
+- (void)fitButtonCornerRadius {
+	UIControl *button = self.buttonView;
+	if (!self.expanded || ![button respondsToSelector:@selector(continuousCornerRadius)]) return;
+
+	CGFloat radius = MIN(CGRectGetWidth(button.bounds), CGRectGetHeight(button.bounds)) / 2;
+	if (button.continuousCornerRadius > radius) button.continuousCornerRadius = radius;
+}
+
 - (void)refresh {
 	// Settings writes from another process.
 	MenzenSettingsSynchronize();
@@ -134,7 +163,6 @@ static void MenzenAppPrivacySettingsChanged(CFNotificationCenterRef center, void
 
 	[self updateGlyphsForApp:choice.firstObject];
 	self.selected = MenzenSettingBool(MenzenPrivacyModuleKey(), NO);
-	[self reloadActions];
 }
 
 - (void)updateGlyphsForApp:(NSString *)bundleIdentifier {
@@ -166,6 +194,8 @@ static void MenzenAppPrivacySettingsChanged(CFNotificationCenterRef center, void
 		// Through the subclass, for the image already there.
 		glyphView.image = glyphView.image;
 	}
+
+	[self fitButtonCornerRadius];
 }
 
 - (void)reloadActions {

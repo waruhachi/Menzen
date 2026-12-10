@@ -17,6 +17,13 @@
 @interface CCUIMenuModuleViewController : CCUIButtonModuleViewController
 - (void)addActionWithTitle:(NSString *)title glyph:(UIImage *)glyph handler:(BOOL (^)(void))handler;
 - (void)removeAllActions;
+- (void)willTransitionToExpandedContentMode:(BOOL)expanded;
+- (void)didTransitionToExpandedContentMode:(BOOL)expanded;
+@end
+
+// The button view on iOS 26 (CCUIControlTemplateView).
+@interface UIControl (MenzenControlTemplate)
+@property (nonatomic) CGFloat continuousCornerRadius;
 @end
 
 @interface MenzenAppPrivacyViewController : CCUIMenuModuleViewController

@@ -130,6 +130,7 @@ static void MenzenRootSettingsChanged(CFNotificationCenterRef center, void *obse
 			typeof(self) strongSelf = weakSelf;
 			if (!strongSelf) return;
 
+			MenzenRememberStatus(status);
 			strongSelf->_status = status;
 			strongSelf->_unreachable = NO;
 			[strongSelf scheduleConnectTimeout];

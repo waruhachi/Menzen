@@ -41,11 +41,22 @@ id<MenzenService> MenzenServiceProxy(void (^errorHandler)(void)) {
 	}];
 }
 
+static NSDictionary<NSString *, id> *MenzenStatusCache;
+
+NSDictionary<NSString *, id> *MenzenLastStatus(void) {
+	return MenzenStatusCache;
+}
+
+void MenzenRememberStatus(NSDictionary<NSString *, id> *status) {
+	if (status) MenzenStatusCache = [status copy];
+}
+
 void MenzenFetchStatus(void (^completion)(NSDictionary<NSString *, id> *status)) {
 	[MenzenServiceProxy(^{
 		completion(nil);
 	}) statusWithReply:^(NSDictionary<NSString *, id> *status) {
 		dispatch_async(dispatch_get_main_queue(), ^{
+			MenzenRememberStatus(status);
 			completion(status);
 		});
 	}];

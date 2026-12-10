@@ -7,7 +7,8 @@ static NSString *MenzenTrimmed(NSString *string) {
 static NSString *const MenzenAppleMusic = @"com.apple.Music";
 
 // It has no cover or artist picture, so pictures fall back to Apple Music's
-// icon.
+// icon. Until the icon arrives, the picture's space stays empty, so the card
+// doesn't grow when it does.
 static NSDictionary<NSString *, id> *MenzenSampleActivity(NSDictionary<NSString *, NSString *> *icons) {
 	NSDictionary *texts = @{@"title": MenzenLocalizedString(@"appearance.song_title", @"Song Title"), @"artist": MenzenLocalizedString(@"common.artist", @"Artist"), @"album": MenzenLocalizedString(@"common.album", @"Album")};
 	NSMutableDictionary *activity = [NSMutableDictionary dictionary];
@@ -23,8 +24,8 @@ static NSDictionary<NSString *, id> *MenzenSampleActivity(NSDictionary<NSString 
 	if (![state isEqualToString:activity[MenzenActivityDetailsKey]]) activity[MenzenActivityStateKey] = state;
 	NSString *logo = icons[MenzenAppleMusic];
 
-	if (![MenzenPart(MenzenPartBigPicture) isEqualToString:@"none"] && logo) {
-		activity[MenzenActivityImageURLKey] = logo;
+	if (![MenzenPart(MenzenPartBigPicture) isEqualToString:@"none"]) {
+		activity[MenzenActivityImageURLKey] = logo ?: @"";
 		NSString *thirdLine = texts[MenzenPart(MenzenPartThirdLine)];
 		if (thirdLine && ![thirdLine isEqualToString:activity[MenzenActivityDetailsKey]] && ![thirdLine isEqualToString:state]) activity[MenzenActivityLargeTextKey] = thirdLine;
 	}
@@ -41,9 +42,10 @@ static NSDictionary<NSString *, id> *MenzenSampleActivity(NSDictionary<NSString 
 	return activity;
 }
 
+static NSDictionary<NSString *, NSString *> *MenzenIconsCache;
+
 @implementation MenzenPreviewListController {
 	NSDictionary<NSString *, id> *_status;
-	NSDictionary<NSString *, NSString *> *_icons;
 }
 
 - (void)viewDidLoad {
@@ -55,11 +57,10 @@ static NSDictionary<NSString *, id> *MenzenSampleActivity(NSDictionary<NSString 
 	__weak typeof(self) weakSelf = self;
 	[MenzenServiceProxy(nil) appIconsWithReply:^(NSDictionary<NSString *, NSString *> *icons) {
 		dispatch_async(dispatch_get_main_queue(), ^{
-			typeof(self) strongSelf = weakSelf;
-			if (!strongSelf) return;
+			if ([icons isEqualToDictionary:MenzenIconsCache]) return;
 
-			strongSelf->_icons = icons;
-			[strongSelf reloadPreview];
+			MenzenIconsCache = icons;
+			[weakSelf reloadPreview];
 		});
 	}];
 }
@@ -85,10 +86,10 @@ static NSDictionary<NSString *, id> *MenzenSampleActivity(NSDictionary<NSString 
 }
 
 - (NSDictionary<NSString *, id> *)previewActivity {
-	NSDictionary *preview = _status[MenzenStatusPreviewKey];
+	NSDictionary *preview = self.status[MenzenStatusPreviewKey];
 	if ([preview isKindOfClass:NSDictionary.class]) return preview;
 
-	return MenzenSampleActivity(_icons);
+	return MenzenSampleActivity(MenzenIconsCache);
 }
 
 - (NSArray<PSSpecifier *> *)previewSpecifiers {
@@ -96,7 +97,7 @@ static NSDictionary<NSString *, id> *MenzenSampleActivity(NSDictionary<NSString 
 }
 
 - (NSDictionary<NSString *, id> *)status {
-	return _status;
+	return _status ?: MenzenLastStatus();
 }
 
 - (PSSpecifier *)previewSpecifier {

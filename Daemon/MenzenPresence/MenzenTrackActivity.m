@@ -265,7 +265,7 @@ MenzenActivity *MenzenActivityForTrack(MenzenTrack *track, NSString *logo) {
 	}
 
 	NSString *openURL = links[@"title"] ?: links[@"album"];
-	if (openURL && MenzenSettingBool(MenzenSettingOpenButton, NO)) activity.buttons = @[@[[NSString stringWithFormat:MenzenLocalizedString(@"activity.open_in_x", @"Open in %@"), appName], openURL]];
+	if (openURL && MenzenSettingBool(MenzenSettingOpenButton, YES)) activity.buttons = @[@[[NSString stringWithFormat:MenzenLocalizedString(@"activity.open_in_x", @"Open in %@"), appName], openURL]];
 	MenzenApplyMemberList(activity);
 
 	if (track.playing) {

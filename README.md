@@ -19,7 +19,7 @@
 
 Menzen brings Discord Rich Presence to jailbroken iPhones. It puts what you're listening to, watching or playing on your iPhone in your Discord status, the way Discord does on desktop.
 
-It runs on iOS 14 through 26, on rootful, rootless and RootHide jailbreaks.
+It runs on iOS 14 through 26, on rootful, rootless and roothide jailbreaks.
 
 ## Features
 

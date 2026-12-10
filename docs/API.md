@@ -139,7 +139,7 @@ static void ShowLevel(NSString *level) {
 }
 ```
 
-Here `<roothide.h>` provides `jbroot()`, which finds the library on rootful, rootless and RootHide jailbreaks.
+Here `<roothide.h>` provides `jbroot()`, which finds the library on rootful, rootless and roothide jailbreaks.
 
 ## Versions
 

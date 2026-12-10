@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Resources/Banner.png" alt="Menzen's activity preview next to the same song on a Discord profile" width="100%" />
+</p>
+
 <h1 align="center">Menzen</h1>
 
 <p align="center">Bring Discord Rich Presence to iOS.</p>
@@ -88,3 +92,24 @@ Menzen is open source under the [GNU GPLv3 license](LICENSE). Pull requests are 
 Menzen is free on [GitHub](https://github.com/waruhachi/Menzen/releases). If you'd like to support me and Menzen's development, you can buy it on [Havoc](https://havoc.app/package/menzen). **The paid and free versions will always have the same features.**
 
 Menzen is not affiliated with or endorsed by Discord or Apple.
+
+## Screenshots
+
+<p align="center">
+  <img src="Resources/Sources.png" alt="Music, video and game apps in the Apps list" width="49%" />
+  <img src="Resources/Appearance.png" alt="Member List, Priority and Activity settings" width="49%" />
+</p>
+
+<p align="center">
+  <img src="Resources/Custom.png" alt="A custom status for a game on a Discord profile" width="49%" />
+  <img src="Resources/Privacy.png" alt="Privacy Mode showing only the app's name and icon, in Menzen and on Discord" width="49%" />
+</p>
+
+<p align="center">
+  <img src="Resources/Focus.png" alt="Sync Do Not Disturb turned on, and the red Do Not Disturb dot during a Focus" width="49%" />
+  <img src="Resources/ControlCenter.png" alt="Menzen's Control Center modules for the Discord status and per-app Privacy Mode" width="49%" />
+</p>
+
+<p align="center">
+  <img src="Resources/ConnectedApps.png" alt="Another app asking to show activity, the Connected Apps list and its activity on Discord" width="49%" />
+</p>

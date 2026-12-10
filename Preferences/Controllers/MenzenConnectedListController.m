@@ -113,6 +113,9 @@ static void MenzenConnectedAppsChanged(CFNotificationCenterRef center, void *obs
 		[specifiers addObject:allowed];
 
 		[specifiers addObject:[PSSpecifier emptyGroupSpecifier]];
+		[specifiers addObject:MenzenStatusSpecifier(self, [MenzenSettingStatusPrefix stringByAppendingString:self.appIdentifier])];
+
+		[specifiers addObject:[PSSpecifier emptyGroupSpecifier]];
 		PSSpecifier *remove = [PSSpecifier preferenceSpecifierNamed:MenzenLocalizedString(@"connected.remove_app", @"Remove App") target:self set:nil get:nil detail:nil cell:PSButtonCell edit:nil];
 		remove.buttonAction = @selector(confirmRemove:);
 		[remove setProperty:MenzenDestructiveButtonCell.class forKey:@"cellClass"];

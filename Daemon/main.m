@@ -13,6 +13,16 @@ static void MenzenForwardSettingsChanged(CFNotificationCenterRef center, void *o
 	});
 }
 
+// The status is in the notification's name, as Darwin notifications carry no
+// data.
+static void MenzenForwardSetStatus(CFNotificationCenterRef center, void *observer, CFNotificationName name, const void *object, CFDictionaryRef userInfo) {
+	MenzenDiscord *discord = (__bridge MenzenDiscord *)observer;
+	NSString *status = [(__bridge NSString *)name substringFromIndex:strlen(MenzenSetStatusNotificationPrefix)];
+	dispatch_async(dispatch_get_main_queue(), ^{
+		[discord setStatus:status];
+	});
+}
+
 static NSTimeInterval const MenzenSignOutTimeout = 10;
 
 // prerm runs this as root; the tokens are the mobile user's, as when the
@@ -95,6 +105,11 @@ int main(int argc, char *argv[]) {
 		}];
 
 		CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, MenzenForwardSettingsChanged, CFSTR(MenzenSettingsChangedNotification), NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+
+		for (NSString *status in [MenzenStatuses() arrayByAddingObject:MenzenStatusDefault]) {
+			NSString *name = [@MenzenSetStatusNotificationPrefix stringByAppendingString:status];
+			CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), (__bridge void *)discord, MenzenForwardSetStatus, (__bridge CFStringRef)name, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+		}
 
 		MenzenDoNotDisturb *doNotDisturb = [[MenzenDoNotDisturb alloc] initWithHandler:^(BOOL active) {
 			[presence setDoNotDisturb:active];

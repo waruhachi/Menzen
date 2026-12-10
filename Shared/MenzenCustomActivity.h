@@ -110,6 +110,5 @@ static inline NSArray<NSArray<NSString *> *> *MenzenPresetButtons(NSDictionary *
 
 // The Discord status while the preset shows; nil leaves it alone.
 static inline NSString *MenzenPresetStatus(NSDictionary *preset) {
-	NSString *status = MenzenPresetString(preset, MenzenPresetStatusKey);
-	return [@[@"online", @"idle", @"dnd", @"invisible"] containsObject:status] ? status : nil;
+	return MenzenStatusValue(MenzenPresetString(preset, MenzenPresetStatusKey));
 }

@@ -63,7 +63,7 @@
 "common.copy_details" = "Copy Details";
 /* Activity settings: row and field for heading text the person types. */
 "common.custom_heading" = "Custom Heading";
-/* Choice: leave the Discord status as it is. */
+/* Discord Status choice: Menzen doesn't pick a status here and uses the one from its other settings, if any. */
 "common.default" = "Default";
 /* Alert button that deletes a custom activity preset. */
 "common.delete" = "Delete";

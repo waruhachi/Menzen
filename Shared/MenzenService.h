@@ -6,6 +6,8 @@ static uint64_t const MenzenApplicationId = 1564329461036617748ULL;
 
 #define MenzenServiceName @"moe.waru.menzend"
 #define MenzenDaemonDomain CFSTR("moe.waru.menzend")
+// The account's profile, as menzend last saw it.
+#define MenzenDaemonProfileKey CFSTR("profile")
 #define MenzenStatusChangedNotification "moe.waru.menzen.status"
 
 #define MenzenStatusSignedInKey @"signedIn"

@@ -29,12 +29,13 @@ static PSSpecifier *MenzenSourceSwitch(id target, NSDictionary *provider, NSStri
 	return specifier;
 }
 
-static NSArray<PSSpecifier *> *MenzenPrivacySpecifiers(id target, NSString *bundleIdentifier) {
+static NSArray<PSSpecifier *> *MenzenAppSettingSpecifiers(PSListController *target, NSString *bundleIdentifier) {
 	PSSpecifier *group = [PSSpecifier emptyGroupSpecifier];
 	PSSpecifier *toggle = [PSSpecifier preferenceSpecifierNamed:MenzenLocalizedString(@"sources.privacy_mode", @"Privacy Mode") target:target set:@selector(setPreferenceValue:specifier:) get:@selector(readPreferenceValue:) detail:nil cell:PSSwitchCell edit:nil];
 	MenzenSetSetting(toggle, [MenzenSettingPrivatePrefix stringByAppendingString:bundleIdentifier], @NO);
+	PSSpecifier *status = MenzenStatusSpecifier(target, [MenzenSettingStatusPrefix stringByAppendingString:bundleIdentifier]);
 
-	return @[group, toggle];
+	return @[group, toggle, [PSSpecifier emptyGroupSpecifier], status];
 }
 
 static void MenzenSetIcon(PSSpecifier *specifier, NSDictionary *provider) {
@@ -210,7 +211,7 @@ static NSString *MenzenSourceSummary(NSDictionary *provider, NSSet<NSString *> *
 		[specifiers addObject:MenzenSourceSwitch(self, provider, provider[MenzenProviderNameKey])];
 
 		if (MenzenInstalled(provider)) {
-			[specifiers addObjectsFromArray:MenzenPrivacySpecifiers(self, provider[MenzenProviderBundleIdentifierKey])];
+			[specifiers addObjectsFromArray:MenzenAppSettingSpecifiers(self, provider[MenzenProviderBundleIdentifierKey])];
 			[specifiers addObjectsFromArray:[self supportSpecifiers]];
 		}
 
@@ -348,7 +349,7 @@ static NSString *MenzenSourceSummary(NSDictionary *provider, NSSet<NSString *> *
 		MenzenSetSetting(toggle, MenzenGameKey(game), @YES);
 		[specifiers addObject:toggle];
 
-		[specifiers addObjectsFromArray:MenzenPrivacySpecifiers(self, game[MenzenGameBundleIdentifierKey])];
+		[specifiers addObjectsFromArray:MenzenAppSettingSpecifiers(self, game[MenzenGameBundleIdentifierKey])];
 
 		[specifiers addObject:[PSSpecifier groupSpecifierWithName:MenzenLocalizedString(@"common.support", @"Support")]];
 		PSSpecifier *status = [PSSpecifier preferenceSpecifierNamed:MenzenLocalizedString(@"common.status", @"Status") target:self set:nil get:@selector(supportValue:) detail:nil cell:PSTitleValueCell edit:nil];

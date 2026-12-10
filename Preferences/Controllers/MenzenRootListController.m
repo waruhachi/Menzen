@@ -65,6 +65,7 @@ static void MenzenRootSettingsChanged(CFNotificationCenterRef center, void *obse
 
 		[self applyStatusToSpecifiers:specifiers];
 		[self makeMenu:MenzenSpecifier(specifiers, MenzenSettingPauseGrace)];
+		[self makeMenu:MenzenSpecifier(specifiers, MenzenSettingStatus)];
 
 		_specifiers = specifiers;
 	}
@@ -273,20 +274,8 @@ static void MenzenRootSettingsChanged(CFNotificationCenterRef center, void *obse
 	[specifier setProperty:MenzenChoiceCell.class forKey:@"cellClass"];
 }
 
-- (void)setPreferenceValue:(id)value specifier:(PSSpecifier *)specifier {
-	[super setPreferenceValue:value specifier:specifier];
-	if (![specifier propertyForKey:@"choices"]) return;
-
-	[specifier setProperty:value forKey:@"choice"];
-	// reloadSpecifier: doesn't redraw the menu's title.
-	NSIndexPath *indexPath = [self indexPathForSpecifier:specifier];
-	PSTableCell *cell = indexPath ? (PSTableCell *)[self.table cellForRowAtIndexPath:indexPath] : nil;
-	if ([cell isKindOfClass:PSTableCell.class]) [cell refreshCellContentsWithSpecifier:specifier];
-}
-
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
 	if ([self isSelfSizingRowAtIndexPath:indexPath]) return UITableViewAutomaticDimension;
-	if ([[self specifierAtIndexPath:indexPath] propertyForKey:@"choices"]) return MenzenChoiceRowHeight;
 
 	return [super tableView:tableView heightForRowAtIndexPath:indexPath];
 }

@@ -48,10 +48,11 @@ static NSTimeInterval const MenzenQuietCallbackInterval = 60;
 // can be put back after a restart.
 static CFStringRef const MenzenStatusBeforeKey = CFSTR("statusBefore");
 static CFStringRef const MenzenStatusSetKey = CFSTR("statusSet");
-static CFStringRef const MenzenProfileKey = CFSTR("profile");
 // After the last activity ends. Covers the gap between songs, and lets a
 // status being put back reach Discord before the connection closes.
 static NSTimeInterval const MenzenIdleDisconnectDelay = 5;
+// A status check gives up after this, and the saved status stays.
+static NSTimeInterval const MenzenStatusCheckTimeout = 8;
 
 static std::string MenzenStdString(NSString *string) {
 	return string.UTF8String ?: "";
@@ -135,7 +136,7 @@ static BOOL MenzenArrayOf(id value, Class elementClass) {
 // Other processes running as mobile can write the daemon's preferences too,
 // so the saved profile is only used if every field is what menzend saves.
 static NSDictionary *MenzenDaemonProfile(void) {
-	id value = CFBridgingRelease(CFPreferencesCopyAppValue(MenzenProfileKey, MenzenDaemonDomain));
+	id value = CFBridgingRelease(CFPreferencesCopyAppValue(MenzenDaemonProfileKey, MenzenDaemonDomain));
 	if (![value isKindOfClass:NSDictionary.class]) return nil;
 
 	NSString *userId = value[MenzenProfileIdKey];
@@ -159,7 +160,7 @@ static NSDictionary *MenzenDaemonProfile(void) {
 }
 
 static void MenzenSetDaemonProfile(NSDictionary *profile) {
-	CFPreferencesSetAppValue(MenzenProfileKey, (__bridge CFDictionaryRef)profile, MenzenDaemonDomain);
+	CFPreferencesSetAppValue(MenzenDaemonProfileKey, (__bridge CFDictionaryRef)profile, MenzenDaemonDomain);
 	CFPreferencesAppSynchronize(MenzenDaemonDomain);
 }
 
@@ -347,9 +348,19 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 	// online, so it's only open while there's something to show.
 	BOOL _connectionWanted;
 	NSUInteger _connectionGeneration;
+	// A short connection at launch and on refresh, only to read the status,
+	// or to set the one chosen in Control Center.
+	BOOL _statusCheck;
+	NSUInteger _statusCheckGeneration;
+	NSMutableArray<void (^)(void)> *_statusCheckCompletions;
+	NSString *_chosenStatus;
 	NSDate *_acceptedSince;
 	MenzenActivity *_previewActivity;
 	NSDate *_previewSince;
+	BOOL _sendingStatus;
+	// Chosen in Control Center during an activity: Menzen's own status waits
+	// until the activity ends.
+	BOOL _statusOverridePaused;
 	BOOL _tokenSet;
 }
 
@@ -370,7 +381,10 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 	_client->SetUserUpdatedCallback([weakSelf](uint64_t userId) {
 		typeof(self) strongSelf = weakSelf;
 		NSString *profileId = strongSelf ? strongSelf->_profile[MenzenProfileIdKey] : nil;
-		if ([profileId isKindOfClass:NSString.class] && userId == strtoull(profileId.UTF8String, NULL, 10)) [strongSelf updateProfileFromClient];
+		if (![profileId isKindOfClass:NSString.class] || userId != strtoull(profileId.UTF8String, NULL, 10)) return;
+
+		[strongSelf updateProfileFromClient];
+		[strongSelf finishStatusCheckIfKnown];
 	});
 
 	// The SDK only delivers callbacks from RunCallbacks, so everything above
@@ -404,15 +418,20 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 }
 
 - (NSDictionary<NSString *, id> *)accountStatus {
+	// The SDK doesn't say when the account's own status changes, so it's read
+	// again whenever Settings asks.
+	if (_ready) [self updateProfileFromClient];
+
+	// Disconnected on purpose, or only to check the status, so there's
+	// nothing to wait for.
+	BOOL connecting = _signedIn && !_ready && _connectionWanted && (_desiredActivity || !_profile);
+
 	NSMutableDictionary *status = [NSMutableDictionary dictionary];
 	status[MenzenStatusSignedInKey] = @(_signedIn);
-	// Disconnected on purpose, so there's nothing to wait for.
-	status[MenzenStatusConnectedKey] = @(_ready || !_connectionWanted);
-	if (_signedIn && !_ready && _connectionWanted && _connectingSince) status[MenzenStatusConnectingSinceKey] = @(_connectingSince.timeIntervalSince1970);
+	status[MenzenStatusConnectedKey] = @(!connecting);
+	if (connecting && _connectingSince) status[MenzenStatusConnectingSinceKey] = @(_connectingSince.timeIntervalSince1970);
 	status[MenzenStatusUsernameKey] = _username ?: _profile[MenzenProfileUsernameKey];
 	status[MenzenStatusErrorKey] = _accountError;
-	// While disconnected, the status saved with it: the one picked in
-	// Discord, which stays on the account.
 	status[MenzenStatusProfileKey] = _profile;
 	if (_ready && _acceptedActivity) status[MenzenStatusActivityKey] = MenzenShownActivityInfo(_acceptedActivity, _acceptedSince);
 	if (_ready) status[MenzenStatusPublishErrorKey] = _publishError;
@@ -444,10 +463,14 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 	[self updateConnection];
 }
 
-// Connected while there's an activity to show, or until the profile is
-// known after signing in.
+// Connected while there's an activity to show, until the profile is known
+// after signing in, or while checking the status.
 - (void)updateConnection {
-	BOOL wanted = _signedIn && (_desiredActivity || !_profile);
+	[self updateConnectionDisconnectingAfter:MenzenIdleDisconnectDelay];
+}
+
+- (void)updateConnectionDisconnectingAfter:(NSTimeInterval)delay {
+	BOOL wanted = _signedIn && (_desiredActivity || !_profile || _statusCheck);
 	BOOL changed = wanted != _connectionWanted;
 	_connectionWanted = wanted;
 	[self applyStatus];
@@ -463,7 +486,7 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 	}
 
 	__weak typeof(self) weakSelf = self;
-	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(MenzenIdleDisconnectDelay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
 		typeof(self) strongSelf = weakSelf;
 		if (!strongSelf || generation != strongSelf->_connectionGeneration) return;
 
@@ -644,6 +667,9 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 	_connectionWanted = NO;
 	_connectionGeneration++;
 	_tokenSet = NO;
+	_sendingStatus = NO;
+	_statusOverridePaused = NO;
+	[self finishStatusCheck];
 
 	MenzenSetDaemonString(MenzenStatusBeforeKey, nil);
 	MenzenSetDaemonString(MenzenStatusSetKey, nil);
@@ -738,6 +764,8 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 	if (_signedIn && !_profile) _profile = MenzenDaemonProfile();
 	[self accountStatusChanged];
 	if (!_signedIn) return;
+
+	[self checkStatusWithCompletion:nil];
 
 	if (refreshToken.length && (!accessToken.length || ![expiresAt isKindOfClass:NSDate.class] || expiresAt.timeIntervalSinceNow < MenzenRefreshMargin)) {
 		[self refreshWithToken:refreshToken fallbackAccessToken:accessToken expiresAt:expiresAt];
@@ -841,6 +869,9 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 		[self schedulePublishAfter:MenzenNewTrackPublishDelay];
 		[self updateProfile];
 		[self applyStatus];
+
+		if (_chosenStatus) [self sendChosenStatus];
+		else [self finishStatusCheckIfKnown];
 	}
 
 	if (_ready != wasReady) [self accountStatusChanged];
@@ -870,6 +901,24 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 		return;
 	}
 
+	if (_signedIn && !_ready) {
+		__weak typeof(self) weakSelf = self;
+		[self checkStatusWithCompletion:^{
+			[weakSelf refreshProfileDetailsWithCompletion:completion];
+		}];
+
+		return;
+	}
+
+	[self refreshProfileDetailsWithCompletion:completion];
+}
+
+- (void)refreshProfileDetailsWithCompletion:(void (^)(void))completion {
+	if (_profileFetchedAt && -_profileFetchedAt.timeIntervalSinceNow < MenzenProfileMinAge) {
+		completion();
+		return;
+	}
+
 	// Disconnected while idle: the saved profile's details still refresh.
 	if (_ready ? ![self updateProfileFromClient] : !_profile) {
 		completion();
@@ -878,6 +927,90 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 
 	_profileFetchedAt = NSDate.date;
 	[self fetchProfileDetailsWithCompletion:completion];
+}
+
+- (void)checkStatusWithCompletion:(void (^)(void))completion {
+	if (completion) {
+		if (!_statusCheckCompletions) _statusCheckCompletions = [NSMutableArray array];
+		[_statusCheckCompletions addObject:completion];
+	}
+
+	if (_statusCheck) return;
+
+	_statusCheck = YES;
+	NSUInteger generation = ++_statusCheckGeneration;
+	[self updateConnection];
+
+	__weak typeof(self) weakSelf = self;
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(MenzenStatusCheckTimeout * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+		typeof(self) strongSelf = weakSelf;
+		if (strongSelf && generation == strongSelf->_statusCheckGeneration) [strongSelf finishStatusCheck];
+	});
+}
+
+- (void)finishStatusCheck {
+	if (!_statusCheck) return;
+
+	_statusCheck = NO;
+	_statusCheckGeneration++;
+	_chosenStatus = nil;
+	NSArray<void (^)(void)> *completions = _statusCheckCompletions;
+	_statusCheckCompletions = nil;
+
+	[self updateConnectionDisconnectingAfter:0];
+	for (void (^completion)(void) in completions) completion();
+}
+
+// Right after connecting, the SDK may not know the status yet.
+- (void)finishStatusCheckIfKnown {
+	if (!_statusCheck || !_ready || _chosenStatus || _sendingStatus) return;
+	if (MenzenStatusValue(_profile[MenzenProfileStatusKey])) [self finishStatusCheck];
+}
+
+- (void)setStatus:(NSString *)status {
+	if (!_signedIn) return;
+
+	if ([status isEqualToString:MenzenStatusDefault]) {
+		_statusOverridePaused = NO;
+		_chosenStatus = nil;
+		[self applyStatus];
+		return;
+	}
+
+	if (!MenzenStatusValue(status)) return;
+
+	// Chosen by hand, so it isn't put back afterwards.
+	MenzenSetDaemonString(MenzenStatusBeforeKey, nil);
+	MenzenSetDaemonString(MenzenStatusSetKey, nil);
+	_statusOverridePaused = _desiredActivity != nil;
+	_chosenStatus = status;
+
+	if (_ready) [self sendChosenStatus];
+	else [self checkStatusWithCompletion:nil];
+}
+
+- (void)sendChosenStatus {
+	NSString *status = _chosenStatus;
+	_chosenStatus = nil;
+	_sendingStatus = YES;
+	[self expectCallbacks];
+
+	__weak typeof(self) weakSelf = self;
+	_client->SetOnlineStatus(MenzenStatusType(status), [weakSelf, status](discordpp::ClientResult result) {
+		typeof(self) strongSelf = weakSelf;
+		if (!strongSelf) return;
+
+		strongSelf->_sendingStatus = NO;
+
+		// The SDK only learns of the new status later.
+		if (result.Successful() && strongSelf->_profile) {
+			NSMutableDictionary *profile = [strongSelf->_profile mutableCopy];
+			profile[MenzenProfileStatusKey] = status;
+			[strongSelf setProfile:profile];
+		}
+
+		[strongSelf finishStatusCheck];
+	});
 }
 
 - (void)updateProfile {
@@ -907,7 +1040,7 @@ static NSString *MenzenStatusName(discordpp::StatusType status) {
 }
 
 - (void)applyStatus {
-	if (!_ready) return;
+	if (!_ready || _statusOverridePaused) return;
 
 	std::optional<discordpp::UserHandle> user = _client->GetCurrentUserV2();
 	if (!user) return;
@@ -915,8 +1048,9 @@ static NSString *MenzenStatusName(discordpp::StatusType status) {
 	NSString *current = MenzenStatusName(user->Status());
 	if (![@[@"online", @"idle", @"dnd", @"invisible"] containsObject:current]) current = nil;
 	NSString *before = MenzenDaemonString(MenzenStatusBeforeKey);
-	// Put back before disconnecting: the status outlasts the connection.
-	NSString *override = _connectionWanted ? _statusOverride : nil;
+	// Put back before disconnecting: the status outlasts the connection. Not
+	// set by a status check, which has nothing to show.
+	NSString *override = _desiredActivity ? _statusOverride : nil;
 	NSString *target;
 
 	if (override) {
@@ -1097,6 +1231,7 @@ static NSString *MenzenAssetPath(id value) {
 
 - (void)setActivity:(MenzenActivity *)activity {
 	_desiredActivity = activity;
+	if (!activity) _statusOverridePaused = NO;
 	[self updateConnection];
 	BOOL newTrack = !_publishedKnown || !activity != !_publishedActivity || !MenzenSameString(activity.details, _publishedActivity.details) || !MenzenSameString(activity.state, _publishedActivity.state);
 	[self schedulePublishAfter:newTrack ? MenzenNewTrackPublishDelay : MenzenPublishDelay];

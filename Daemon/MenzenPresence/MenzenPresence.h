@@ -19,7 +19,8 @@
 - (instancetype)initWithDiscord:(MenzenDiscord *)discord appCatalog:(MenzenAppCatalog *)appCatalog;
 - (void)handleTrack:(MenzenTrack *)track;
 - (void)handleVisibleApps:(NSArray<NSString *> *)visibleApps;
-- (void)setConnectedActivity:(MenzenActivity *)activity;
+// identifier is the connected app's, for its status.
+- (void)setConnectedActivity:(MenzenActivity *)activity app:(NSString *)identifier;
 // Do Not Disturb or a Focus, for MenzenSettingSyncDoNotDisturb.
 - (void)setDoNotDisturb:(BOOL)active;
 - (void)appCatalogChanged;

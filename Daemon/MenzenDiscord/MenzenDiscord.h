@@ -3,6 +3,7 @@
 
 #import "../../Shared/MenzenLocalization/MenzenLocalization.h"
 #import "../../Shared/MenzenService.h"
+#import "../../Shared/MenzenSettings.h"
 #import "MenzenDeviceSignIn.h"
 #import "MenzenKeychain.h"
 
@@ -70,6 +71,10 @@ typedef NS_ENUM(NSInteger, MenzenStatusDisplay) {
 // "online", "idle", "dnd" or "invisible" while Menzen wants one. nil puts
 // back the status from before, unless it was changed by hand since.
 - (void)setStatusOverride:(NSString *)status;
+// Chosen by hand, in Control Center: set now, connecting briefly if needed.
+// During an activity, setStatusOverride: waits until it ends, or until
+// MenzenStatusDefault hands it back.
+- (void)setStatus:(NSString *)status;
 
 // OAuth authorization code flow with PKCE. The verifier stays here; only the
 // authorize URL goes out, and only the redirect comes back.

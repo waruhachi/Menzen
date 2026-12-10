@@ -253,12 +253,6 @@ static BOOL MenzenPartAllows(NSString *part, NSString *value) {
 	return specifier;
 }
 
-- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-	if ([[self specifierAtIndexPath:indexPath] propertyForKey:@"choices"]) return MenzenChoiceRowHeight;
-
-	return [super tableView:tableView heightForRowAtIndexPath:indexPath];
-}
-
 - (void)setPreferenceValue:(id)value specifier:(PSSpecifier *)specifier {
 	NSString *other = [specifier propertyForKey:@"swaps"][value];
 

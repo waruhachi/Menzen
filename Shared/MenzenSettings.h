@@ -28,6 +28,14 @@
 #define MenzenSettingPrivacy @"privacy"
 #define MenzenSettingPrivatePrefix @"private."
 #define MenzenSettingSyncDoNotDisturb @"syncDoNotDisturb"
+// The Discord status while an activity shows, for every activity and for
+// each app ("status.<bundle ID or connected app>"). Empty leaves it alone.
+#define MenzenSettingStatus @"status"
+#define MenzenSettingStatusPrefix @"status."
+// Followed by the status: sets it now, from the Control Center module.
+#define MenzenSetStatusNotificationPrefix "moe.waru.menzen.setstatus."
+// Sent in place of a status: hands it back to Menzen's overrides.
+#define MenzenStatusDefault @"default"
 
 static inline CFStringRef MenzenSettingsUser(void) {
 	return geteuid() == 0 ? CFSTR("mobile") : kCFPreferencesCurrentUser;
@@ -63,6 +71,18 @@ static inline NSString *MenzenSettingString(NSString *key, NSString *fallback) {
 static inline double MenzenSettingDouble(NSString *key, double fallback) {
 	id value = MenzenSettingValue(key);
 	return [value respondsToSelector:@selector(doubleValue)] ? [value doubleValue] : fallback;
+}
+
+static inline NSArray<NSString *> *MenzenStatuses(void) {
+	return @[@"online", @"idle", @"dnd", @"invisible"];
+}
+
+static inline NSString *MenzenStatusValue(id value) {
+	return [value isKindOfClass:NSString.class] && [MenzenStatuses() containsObject:value] ? value : nil;
+}
+
+static inline NSString *MenzenAppStatus(NSString *identifier) {
+	return identifier.length ? MenzenStatusValue(MenzenSettingValue([MenzenSettingStatusPrefix stringByAppendingString:identifier])) : nil;
 }
 
 static inline BOOL MenzenAppIsPrivate(NSString *bundleIdentifier) {

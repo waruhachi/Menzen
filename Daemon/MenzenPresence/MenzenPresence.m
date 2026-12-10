@@ -42,6 +42,9 @@ static BOOL MenzenGameEnabled(NSString *bundleIdentifier) {
 	BOOL _clearPending;
 	NSUInteger _clearGeneration;
 	BOOL _doNotDisturb;
+	// The apps the media and connected activities come from, for their status.
+	NSString *_mediaApp;
+	NSString *_connectedApp;
 }
 
 - (instancetype)initWithDiscord:(MenzenDiscord *)discord appCatalog:(MenzenAppCatalog *)appCatalog {
@@ -133,16 +136,28 @@ static BOOL MenzenGameEnabled(NSString *bundleIdentifier) {
 	[self updatePreview];
 }
 
-// A preset's own status comes first, then Do Not Disturb.
+// The preset's or app's own status comes first, then Do Not Disturb, then
+// the one for every activity.
 - (void)updateStatus:(NSString *)shown {
 	NSString *status;
 
-	if (MenzenSettingBool(MenzenSettingEnabled, YES)) {
+	if (shown && MenzenSettingBool(MenzenSettingEnabled, YES)) {
 		if ([shown isEqualToString:MenzenSourceCustom]) status = MenzenPresetStatus(MenzenCustomPreset(MenzenSettingString(MenzenSettingCustomPreset, nil)));
+		else status = MenzenAppStatus([self appForSource:shown]);
+
 		if (!status && _doNotDisturb && MenzenSettingBool(MenzenSettingSyncDoNotDisturb, NO)) status = @"dnd";
+		if (!status) status = MenzenStatusValue(MenzenSettingValue(MenzenSettingStatus));
 	}
 
 	[_discord setStatusOverride:status];
+}
+
+- (NSString *)appForSource:(NSString *)source {
+	if ([source isEqualToString:MenzenSourceConnected]) return _connectedApp;
+	if ([source isEqualToString:MenzenSourceGames]) return _game;
+	if ([source isEqualToString:MenzenSourceMedia]) return _mediaApp;
+
+	return nil;
 }
 
 - (void)setDoNotDisturb:(BOOL)active {
@@ -155,8 +170,9 @@ static BOOL MenzenGameEnabled(NSString *bundleIdentifier) {
 	[self publish];
 }
 
-- (void)setConnectedActivity:(MenzenActivity *)activity {
+- (void)setConnectedActivity:(MenzenActivity *)activity app:(NSString *)identifier {
 	_connected = activity;
+	_connectedApp = identifier;
 	[self publish];
 }
 
@@ -200,6 +216,7 @@ static BOOL MenzenGameEnabled(NSString *bundleIdentifier) {
 		return;
 	}
 
+	_mediaApp = track.bundleIdentifier;
 	MenzenActivity *activity = MenzenActivityForTrack(track, [_appCatalog iconURLForApp:track.bundleIdentifier]);
 	// A live stream has no duration or position: its clock counts from when
 	// it first showed, not from each update.

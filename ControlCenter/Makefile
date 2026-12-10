@@ -1,5 +1,5 @@
 # One bundle per module, so each shows up in Control Center on its own.
-BUNDLE_NAME = MenzenEnabled MenzenPrivacy MenzenAppPrivacy
+BUNDLE_NAME = MenzenEnabled MenzenPrivacy MenzenAppPrivacy MenzenStatus
 
 MENZEN_MODULE_FILES = $(wildcard MenzenSettingModule/*.m)
 
@@ -17,6 +17,7 @@ MenzenAppPrivacy_FILES += $(abspath ../Shared/MenzenLocalization/MenzenLocalizat
 MenzenAppPrivacy_CFLAGS += -DMENZEN_VERSION='"$(shell sed -n 's/^Version: *//p' ../layout/DEBIAN/control)"'
 MenzenAppPrivacy_FRAMEWORKS += MobileCoreServices
 MenzenAppPrivacy_PRIVATE_FRAMEWORKS += Preferences
+MenzenStatus_FILES += $(abspath ../Shared/MenzenLocalization/MenzenLocalization.m)
 
 include $(THEOS)/makefiles/common.mk
 include $(THEOS_MAKE_PATH)/bundle.mk

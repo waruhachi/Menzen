@@ -429,7 +429,7 @@ static MenzenActivity *MenzenConnectedActivity(NSDictionary *info, NSString *app
 	if (!again && (activity == _shown || [activity isEquivalentToActivity:_shown])) return;
 
 	_shown = activity;
-	[_presence setConnectedActivity:activity];
+	[_presence setConnectedActivity:activity app:latest.identifier];
 }
 
 - (void)settingsChanged {

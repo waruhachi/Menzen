@@ -300,7 +300,7 @@ static void MenzenPushController(PSListController *parent, Class controllerClass
 		[specifiers addObject:[PSSpecifier emptyGroupSpecifier]];
 		PSSpecifier *status = [self fieldNamed:MenzenLocalizedString(@"custom.discord_status", @"Discord Status") key:MenzenPresetStatusKey cell:PSStaticTextCell];
 		[status setProperty:MenzenChoiceCell.class forKey:@"cellClass"];
-		[status setProperty:@[@[@"", MenzenLocalizedString(@"common.default", @"Default")], @[@"online", MenzenLocalizedString(@"status.online", @"Online")], @[@"idle", MenzenLocalizedString(@"status.idle", @"Idle")], @[@"dnd", MenzenLocalizedString(@"status.dnd", @"Do Not Disturb")], @[@"invisible", MenzenLocalizedString(@"status.invisible", @"Invisible")]] forKey:@"choices"];
+		[status setProperty:MenzenStatusChoices() forKey:@"choices"];
 		[status setProperty:MenzenPresetStatus(preset) ?: @"" forKey:@"choice"];
 		[specifiers addObject:status];
 

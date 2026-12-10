@@ -181,6 +181,52 @@
 			<string>PSGroupCell</string>
 			<key>id</key>
 			<string>syncDoNotDisturbGroup</string>
+			<key>label</key>
+			<string>Status</string>
+			<key>labelKey</key>
+			<string>common.status</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>moe.waru.menzen.settings</string>
+			<key>cell</key>
+			<string>PSStaticTextCell</string>
+			<key>default</key>
+			<string></string>
+			<key>defaults</key>
+			<string>moe.waru.menzen</string>
+			<key>id</key>
+			<string>status</string>
+			<key>key</key>
+			<string>status</string>
+			<key>label</key>
+			<string>Discord Status</string>
+			<key>labelKey</key>
+			<string>custom.discord_status</string>
+			<key>validTitles</key>
+			<array>
+				<string>Default</string>
+				<string>Online</string>
+				<string>Idle</string>
+				<string>Do Not Disturb</string>
+				<string>Invisible</string>
+			</array>
+			<key>validTitlesKeys</key>
+			<array>
+				<string>common.default</string>
+				<string>status.online</string>
+				<string>status.idle</string>
+				<string>status.dnd</string>
+				<string>status.invisible</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<string></string>
+				<string>online</string>
+				<string>idle</string>
+				<string>dnd</string>
+				<string>invisible</string>
+			</array>
 		</dict>
 		<dict>
 			<key>PostNotification</key>

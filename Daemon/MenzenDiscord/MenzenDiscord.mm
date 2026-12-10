@@ -240,6 +240,22 @@ static NSDictionary *MenzenActivityInfo(MenzenActivity *activity) {
 	return info;
 }
 
+// Discord counts up from when it got an activity without timestamps, and keeps
+// counting while the same app stays on.
+static NSDate *MenzenShownSince(MenzenActivity *activity, MenzenActivity *previous, NSDate *since) {
+	if (!activity || activity.startDate) return nil;
+	if (since && previous && !previous.startDate && previous.kind == activity.kind && MenzenSameString(previous.name, activity.name)) return since;
+
+	return NSDate.date;
+}
+
+static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NSDate *since) {
+	NSMutableDictionary *info = [MenzenActivityInfo(activity) mutableCopy];
+	if (since && !info[MenzenActivityStartKey]) info[MenzenActivityStartKey] = @(since.timeIntervalSince1970);
+
+	return info;
+}
+
 @implementation MenzenActivity
 
 - (id)copyWithZone:(NSZone *)zone {
@@ -331,6 +347,9 @@ static NSDictionary *MenzenActivityInfo(MenzenActivity *activity) {
 	// online, so it's only open while there's something to show.
 	BOOL _connectionWanted;
 	NSUInteger _connectionGeneration;
+	NSDate *_acceptedSince;
+	MenzenActivity *_previewActivity;
+	NSDate *_previewSince;
 	BOOL _tokenSet;
 }
 
@@ -395,7 +414,7 @@ static NSDictionary *MenzenActivityInfo(MenzenActivity *activity) {
 	// While disconnected, the status saved with it: the one picked in
 	// Discord, which stays on the account.
 	status[MenzenStatusProfileKey] = _profile;
-	if (_ready && _acceptedActivity) status[MenzenStatusActivityKey] = MenzenActivityInfo(_acceptedActivity);
+	if (_ready && _acceptedActivity) status[MenzenStatusActivityKey] = MenzenShownActivityInfo(_acceptedActivity, _acceptedSince);
 	if (_ready) status[MenzenStatusPublishErrorKey] = _publishError;
 	status[MenzenStatusPreviewKey] = _previewInfo;
 
@@ -403,7 +422,10 @@ static NSDictionary *MenzenActivityInfo(MenzenActivity *activity) {
 }
 
 - (void)setPreviewActivity:(MenzenActivity *)activity pausedDate:(NSDate *)pausedDate {
-	NSMutableDictionary *info = activity ? [MenzenActivityInfo(activity) mutableCopy] : nil;
+	_previewSince = MenzenShownSince(activity, _previewActivity, _previewSince);
+	_previewActivity = activity;
+
+	NSMutableDictionary *info = activity ? MenzenShownActivityInfo(activity, _previewSince) : nil;
 	if (pausedDate) info[MenzenActivityPausedKey] = @(pausedDate.timeIntervalSince1970);
 	if ([_previewInfo isEqualToDictionary:info] || (!_previewInfo && !info)) return;
 
@@ -1113,6 +1135,7 @@ static NSString *MenzenAssetPath(id value) {
 		return;
 	}
 
+	_acceptedSince = MenzenShownSince(activity, _acceptedActivity, _acceptedSince);
 	_acceptedActivity = activity;
 	_publishError = nil;
 	[self accountStatusChanged];

@@ -180,12 +180,21 @@ static UILabel *MenzenLabel(UIFontTextStyle style, UIFontDescriptorSymbolicTrait
 	// Discord heads a game with just "Playing" and puts its name above the
 	// details.
 	BOOL playing = [kind isEqualToString:@"playing"];
-	NSString *format = MenzenLocalizedString(@"activity.listening_to_x", @"Listening to %@");
-	if ([kind isEqualToString:@"watching"]) format = MenzenLocalizedString(@"activity.watching_x", @"Watching %@");
-	_headerLabel.text = playing ? MenzenLocalizedString(@"common.playing", @"Playing") : [NSString stringWithFormat:format, name];
+	BOOL watching = [kind isEqualToString:@"watching"];
+	// Without details or state, Discord moves the name out of the header too.
+	BOOL nameOnly = !playing && ![activity[MenzenActivityDetailsKey] length] && ![activity[MenzenActivityStateKey] length];
+	NSString *format = watching ? MenzenLocalizedString(@"activity.watching_x", @"Watching %@") : MenzenLocalizedString(@"activity.listening_to_x", @"Listening to %@");
+
+	if (playing) {
+		_headerLabel.text = MenzenLocalizedString(@"common.playing", @"Playing");
+	} else if (nameOnly) {
+		_headerLabel.text = watching ? MenzenLocalizedString(@"activity.watching", @"Watching") : MenzenLocalizedString(@"activity.listening_to", @"Listening to");
+	} else {
+		_headerLabel.text = [NSString stringWithFormat:format, name];
+	}
 
 	_nameLabel.text = name;
-	_nameLabel.hidden = !playing;
+	_nameLabel.hidden = !playing && !nameOnly;
 
 	_detailsLabel.text = activity[MenzenActivityDetailsKey];
 	_detailsLabel.font = playing ? _stateLabel.font : _nameLabel.font;
@@ -200,7 +209,8 @@ static UILabel *MenzenLabel(UIFontTextStyle style, UIFontDescriptorSymbolicTrait
 	}
 
 	_stateLabel.hidden = !_stateLabel.text.length;
-	_largeTextLabel.text = activity[MenzenActivityLargeTextKey];
+	// Discord doesn't show it as a line for games.
+	_largeTextLabel.text = playing ? nil : activity[MenzenActivityLargeTextKey];
 	_largeTextLabel.hidden = !_largeTextLabel.text.length;
 
 	NSString *imageURL = activity[MenzenActivityImageURLKey];

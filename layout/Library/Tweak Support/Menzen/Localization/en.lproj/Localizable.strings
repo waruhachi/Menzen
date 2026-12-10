@@ -2,6 +2,8 @@
    above each string tells translators where it shows and what any %@ or %ld
    stands for. Keep Menzen, Discord, Nitro, HypeSquad and GitHub as they are. */
 
+/* Activity preview header when the activity shows only an app name, as in Privacy Mode. The name goes on the line below. */
+"activity.listening_to" = "Listening to";
 /* Activity preview at the top of Settings, above the person's Discord card. %@ is an app or game name. */
 "activity.listening_to_x" = "Listening to %@";
 /* Activity preview, shown when nothing is playing. */
@@ -10,6 +12,8 @@
 "activity.open_in_x" = "Open in %@";
 /* Activity preview, after the second line: how many people are in the party out of the most it takes. The first %ld is the size, the second the maximum. */
 "activity.party_x_of_y" = "(%ld of %ld)";
+/* Activity preview header when the activity shows only an app name, as in Privacy Mode. The name goes on the line below. */
+"activity.watching" = "Watching";
 /* Activity preview. %@ is an app name. */
 "activity.watching_x" = "Watching %@";
 

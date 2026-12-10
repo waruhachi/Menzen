@@ -168,7 +168,15 @@ static void MenzenPushController(PSListController *parent, Class controllerClass
 	activity[MenzenActivityNameKey] = MenzenPresetString(preset, MenzenPresetNameKey);
 	NSString *largeImage = MenzenPresetString(preset, MenzenPresetLargeImageKey);
 	if (MenzenCustomURLIsAllowed(largeImage)) activity[MenzenActivityImageURLKey] = largeImage;
-	if (MenzenSettingBool(MenzenSettingPrivacy, NO)) return activity;
+	NSDate *start = MenzenSettingValue(MenzenSettingCustomStart);
+	BOOL inUse = [self.identifier isEqualToString:MenzenSettingString(MenzenSettingCustomPreset, nil)];
+	NSNumber *startTime = @((inUse && [start isKindOfClass:NSDate.class] ? start : NSDate.date).timeIntervalSince1970);
+
+	// Private, it's sent without times, and Discord counts up from when it got it.
+	if (MenzenSettingBool(MenzenSettingPrivacy, NO)) {
+		activity[MenzenActivityStartKey] = startTime;
+		return activity;
+	}
 
 	activity[MenzenActivityDetailsKey] = MenzenPresetString(preset, MenzenPresetDetailsKey);
 	activity[MenzenActivityStateKey] = MenzenPresetString(preset, MenzenPresetStateKey);
@@ -191,11 +199,7 @@ static void MenzenPushController(PSListController *parent, Class controllerClass
 		}
 	}
 
-	if (MenzenPresetShowsTimer(preset)) {
-		NSDate *start = MenzenSettingValue(MenzenSettingCustomStart);
-		BOOL inUse = [self.identifier isEqualToString:MenzenSettingString(MenzenSettingCustomPreset, nil)];
-		activity[MenzenActivityStartKey] = @((inUse && [start isKindOfClass:NSDate.class] ? start : NSDate.date).timeIntervalSince1970);
-	}
+	if (MenzenPresetShowsTimer(preset)) activity[MenzenActivityStartKey] = startTime;
 
 	return activity;
 }

@@ -35,6 +35,10 @@ static NSTimeInterval const MenzenPublishWindow = 20;
 // How long Settings waits to hear whether Discord ended the grant.
 static NSTimeInterval const MenzenRevokeTimeout = 10;
 
+// Discord may fail to download a picture link only for a while, so it's sent
+// again after this.
+static NSTimeInterval const MenzenMissingImageRetry = 300;
+
 // Pulling to refresh more often than this reuses the profile just fetched.
 static NSTimeInterval const MenzenProfileMinAge = 10;
 // How often callbacks run while an answer is expected, for how long after
@@ -320,8 +324,9 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 	BOOL _publishPending;
 	CFAbsoluteTime _publishFireTime;
 	NSMutableArray<NSNumber *> *_publishTimes;
-	// Image keys Discord couldn't find (a logo not uploaded yet), left out
-	// until the next connect.
+	// Image keys Discord couldn't find (a logo not uploaded yet, or a link it
+	// couldn't download), left out until the next connect; links are tried
+	// again sooner.
 	NSMutableSet<NSString *> *_missingAssets;
 	NSUInteger _refreshGeneration;
 	NSTimeInterval _refreshRetryDelay;
@@ -433,11 +438,25 @@ static NSMutableDictionary *MenzenShownActivityInfo(MenzenActivity *activity, NS
 	status[MenzenStatusUsernameKey] = _username ?: _profile[MenzenProfileUsernameKey];
 	status[MenzenStatusErrorKey] = _accountError;
 	status[MenzenStatusProfileKey] = _profile;
-	if (_ready && _acceptedActivity) status[MenzenStatusActivityKey] = MenzenShownActivityInfo(_acceptedActivity, _acceptedSince);
+	if (_ready && _acceptedActivity) [self addAcceptedActivityToStatus:status];
 	if (_ready) status[MenzenStatusPublishErrorKey] = _publishError;
 	status[MenzenStatusPreviewKey] = _previewInfo;
 
 	return status;
+}
+
+// Without the pictures publish left out, so Settings shows what Discord does.
+- (void)addAcceptedActivityToStatus:(NSMutableDictionary *)status {
+	MenzenActivity *activity = _acceptedActivity;
+	NSMutableDictionary *info = MenzenShownActivityInfo(activity, _acceptedSince);
+	BOOL largeMissing = activity.largeImageURL && [_missingAssets containsObject:activity.largeImageURL];
+	BOOL smallMissing = activity.largeImageURL && activity.smallImageURL && [_missingAssets containsObject:activity.smallImageURL];
+
+	if (largeMissing) [info removeObjectsForKeys:@[MenzenActivityImageURLKey, MenzenActivityLargeTextKey]];
+	if (largeMissing || smallMissing) [info removeObjectsForKeys:@[MenzenActivitySmallImageURLKey, MenzenActivitySmallTextKey]];
+
+	status[MenzenStatusActivityKey] = info;
+	if (largeMissing || smallMissing) status[MenzenStatusImageMissingKey] = @YES;
 }
 
 - (void)setPreviewActivity:(MenzenActivity *)activity pausedDate:(NSDate *)pausedDate {
@@ -1291,6 +1310,13 @@ static NSString *MenzenAssetPath(id value) {
 			_publishedKnown = NO;
 			[self schedulePublishAfter:0];
 
+			if ([key hasPrefix:@"https://"]) {
+				__weak typeof(self) weakSelf = self;
+				dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(MenzenMissingImageRetry * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+					[weakSelf retryMissingImage:key];
+				});
+			}
+
 			return;
 		}
 	}
@@ -1309,6 +1335,13 @@ static NSString *MenzenAssetPath(id value) {
 	_acceptedActivity = nil;
 	_publishError = error.length ? error : @(result.ToString().c_str());
 	[self accountStatusChanged];
+}
+
+- (void)retryMissingImage:(NSString *)key {
+	if (![_missingAssets containsObject:key]) return;
+
+	[_missingAssets removeObject:key];
+	if (MenzenSameString(_desiredActivity.largeImageURL, key) || MenzenSameString(_desiredActivity.smallImageURL, key)) [self republish];
 }
 
 - (void)publish {

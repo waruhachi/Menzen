@@ -248,7 +248,17 @@ static void MenzenRootSettingsChanged(CFNotificationCenterRef center, void *obse
 		[header setProperty:@YES forKey:@"overlayBusy"];
 	}
 
-	return @[[PSSpecifier emptyGroupSpecifier], header];
+	PSSpecifier *group = [PSSpecifier emptyGroupSpecifier];
+	// Discord may report its own status as offline to an invisible account.
+	BOOL invisible = [@[@"invisible", @"offline"] containsObject:self.profile[MenzenProfileStatusKey] ?: @""];
+	NSString *footer;
+
+	if (activity && invisible) footer = MenzenLocalizedString(@"root.your_discord_status_is_invisible", @"Your Discord status is Invisible, so no one else can see this activity.");
+	else if ([_status[MenzenStatusImageMissingKey] boolValue]) footer = MenzenLocalizedString(@"root.discord_couldn_t_download_the_picture", @"Discord couldn't download the picture, so your profile shows the activity without it. Some sites don't let Discord download their images. Menzen tries again every 5 minutes.");
+
+	if (footer && ![header propertyForKey:@"overlay"]) [group setProperty:footer forKey:@"footerText"];
+
+	return @[group, header];
 }
 
 - (BOOL)isSelfSizingRowAtIndexPath:(NSIndexPath *)indexPath {

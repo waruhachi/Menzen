@@ -276,6 +276,8 @@
 "root.connecting_to_discord" = "Connecting to Discord…";
 /* Settings row and Priority page row. */
 "root.custom_activity" = "Custom Activity";
+/* Note under the profile on Menzen's main page when Discord couldn't download a picture in the activity (a link the person or an app gave), so the activity shows on the profile without it. */
+"root.discord_couldn_t_download_the_picture" = "Discord couldn't download the picture, so your profile shows the activity without it. Some sites don't let Discord download their images. Menzen tries again every 5 minutes.";
 /* Shown over the profile on Menzen's main page when Discord refuses the activity Menzen sent, so it doesn't appear on the person's profile. %@ is Discord's own error message, in English. */
 "root.discord_didn_t_accept_the_activity_x" = "Discord didn't accept the activity: %@";
 /* Shown over the profile card when Menzen can't reach Discord. */
@@ -334,6 +336,8 @@
 "root.the_sign_in_page_couldn_t" = "The sign-in page couldn't be opened. Try again.";
 /* Note under the sign-in button. */
 "root.you_sign_in_on_discord_s" = "You sign in on Discord's own page. Menzen never sees or stores your password.";
+/* Note under the profile on Menzen's main page when the person's Discord status is Invisible while Menzen is showing an activity. Use the name Discord gives the Invisible status in your language. */
+"root.your_discord_status_is_invisible" = "Your Discord status is Invisible, so no one else can see this activity.";
 
 /* Title of the page for signing in on another device. */
 "signin.another_device" = "Another Device";

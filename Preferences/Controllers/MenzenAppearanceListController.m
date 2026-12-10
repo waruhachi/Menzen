@@ -13,6 +13,19 @@ static NSDictionary<NSString *, id> *MenzenSampleActivity(NSDictionary<NSString 
 	NSDictionary *texts = @{@"title": MenzenLocalizedString(@"appearance.song_title", @"Song Title"), @"artist": MenzenLocalizedString(@"common.artist", @"Artist"), @"album": MenzenLocalizedString(@"common.album", @"Album")};
 	NSMutableDictionary *activity = [NSMutableDictionary dictionary];
 	activity[MenzenActivityKindKey] = @"listening";
+	NSString *logo = icons[MenzenAppleMusic];
+	NSTimeInterval now = NSDate.date.timeIntervalSince1970;
+
+	// A private app shows only its name and icon, whatever the parts say.
+	if (MenzenAppIsPrivate(MenzenAppleMusic)) {
+		activity[MenzenActivityNameKey] = @"Apple Music";
+		activity[MenzenActivityImageURLKey] = logo ?: @"";
+		activity[MenzenActivityStatusDisplayKey] = @"name";
+		activity[MenzenActivityStartKey] = @(now - 72);
+		activity[MenzenActivityPausedKey] = @(now);
+
+		return activity;
+	}
 
 	NSString *heading = MenzenPart(MenzenPartHeading);
 	NSString *headingText = MenzenTrimmed(MenzenSettingString(MenzenSettingHeadingText, @""));
@@ -22,7 +35,6 @@ static NSDictionary<NSString *, id> *MenzenSampleActivity(NSDictionary<NSString 
 	activity[MenzenActivityDetailsKey] = texts[MenzenPart(MenzenPartFirstLine)];
 	NSString *state = texts[MenzenPart(MenzenPartSecondLine)];
 	if (![state isEqualToString:activity[MenzenActivityDetailsKey]]) activity[MenzenActivityStateKey] = state;
-	NSString *logo = icons[MenzenAppleMusic];
 
 	if (![MenzenPart(MenzenPartBigPicture) isEqualToString:@"none"]) {
 		activity[MenzenActivityImageURLKey] = logo ?: @"";
@@ -33,7 +45,6 @@ static NSDictionary<NSString *, id> *MenzenSampleActivity(NSDictionary<NSString 
 	NSString *memberList = MenzenPart(MenzenPartMemberList);
 	activity[MenzenActivityStatusDisplayKey] = [memberList isEqualToString:@"state"] && !activity[MenzenActivityStateKey] ? @"details" : memberList;
 
-	NSTimeInterval now = NSDate.date.timeIntervalSince1970;
 	activity[MenzenActivityStartKey] = @(now - 72);
 	if ([MenzenPart(MenzenPartTime) isEqualToString:@"progress"]) activity[MenzenActivityEndKey] = @(now - 72 + 201);
 	if (MenzenSettingBool(MenzenSettingLinks, YES) && MenzenSettingBool(MenzenSettingOpenButton, YES)) activity[MenzenActivityButtonsKey] = @[@[[NSString stringWithFormat:MenzenLocalizedString(@"activity.open_in_x", @"Open in %@"), @"Apple Music"], @"https://music.apple.com"]];

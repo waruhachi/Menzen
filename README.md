@@ -53,22 +53,22 @@ Thanks to everyone who translates Menzen:
   <tbody>
     <tr>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/TheMightyOfTrains"><img alt="logo" style="width: 64px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17969167/medium/cb3366e5d6fc15f8a9930668d4f923e6.jpeg" />
-          <br />
-          <sub><b>TheMightyOfTrains</b></sub></a>
-        <br />
-        <sub><b>806 words</b></sub>
-        <br /><sub><b><code title="Romanian">ro</code></b></sub>
-      </td>
-      <td align="center" valign="top">
         <a href="https://crowdin.com/profile/meteoni"><img alt="logo" style="width: 64px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17789157/medium/db595cc3b6a767409fd465c78753a924.jpeg" />
           <br />
           <sub><b>Meteoni-San</b></sub>
           <br />
           <sub><b>(meteoni)</b></sub></a>
         <br />
-        <sub><b>748 words</b></sub>
+        <sub><b>1054 words</b></sub>
         <br /><sub><b><code title="Chinese Simplified">zh-CN</code></b></sub>
+      </td>
+      <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/TheMightyOfTrains"><img alt="logo" style="width: 64px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17969167/medium/cb3366e5d6fc15f8a9930668d4f923e6.jpeg" />
+          <br />
+          <sub><b>TheMightyOfTrains</b></sub></a>
+        <br />
+        <sub><b>1054 words</b></sub>
+        <br /><sub><b><code title="Romanian">ro</code></b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/pizzasdu83"><img alt="logo" style="width: 64px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16555353/medium/d4436f7125e8dce1c0a940abcfddc941.jpeg" />
@@ -77,7 +77,7 @@ Thanks to everyone who translates Menzen:
           <br />
           <sub><b>(pizzasdu83)</b></sub></a>
         <br />
-        <sub><b>56 words</b></sub>
+        <sub><b>221 words</b></sub>
         <br /><sub><b><code title="French">fr</code></b></sub>
       </td>
     </tr>

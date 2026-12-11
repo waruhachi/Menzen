@@ -1,11 +1,28 @@
+/* Menzen, English. Keys are grouped by where the text appears. The comment
+   above each string tells translators where it shows and what any %@ or %ld
+   stands for. Keep Menzen, Discord, Nitro, HypeSquad and GitHub as they are. */
+
+/* Activity preview header when the activity shows only an app name, as in Privacy Mode. The name goes on the line below. */
+"activity.listening_to" = "正在收听";
 /* Activity preview at the top of Settings, above the person's Discord card. %@ is an app or game name. */
 "activity.listening_to_x" = "正在收听 %@";
 /* Activity preview, shown when nothing is playing. */
 "activity.nothing_is_showing_right_now_open" = "当前没有显示任何活动状态。启动游戏或在受支持的应用中播放媒体后，活动状态将显示在这里和你的个人资料中。";
+/* Button on a song's activity that opens it in its app. %@ is an app name, like Spotify. Discord cuts it off after 32 characters. */
+"activity.open_in_x" = "在 %@ 中打开";
+/* Activity preview, after the second line: how many people are in the party out of the most it takes. The first %ld is the size, the second the maximum. */
+"activity.party_x_of_y" = "（%ld/%ld）";
+/* Activity preview header when the activity shows only an app name, as in Privacy Mode. The name goes on the line below. */
+"activity.watching" = "正在观看";
 /* Activity preview. %@ is an app name. */
 "activity.watching_x" = "正在观看 %@";
+
+/* Member List settings, footer. */
+"appearance.games_always_show_their_name" = "游戏始终显示其名称。如果所选行没有内容，则改为显示第一行或标题。";
 /* Activity settings: row for whether the activity's text and pictures link to the song, artist or app. */
 "appearance.links" = "链接";
+/* Activity settings: row for whether a song's activity has a button that opens it in its app. */
+"appearance.open_button" = "打开按钮";
 /* Activity settings: section header for the big and small pictures. */
 "appearance.pictures" = "图片";
 /* Activity settings: row for the text shown when hovering the small picture on Discord. */
@@ -46,6 +63,8 @@
 "common.copy_details" = "复制详细信息";
 /* Activity settings: row and field for heading text the person types. */
 "common.custom_heading" = "自定义标题";
+/* Discord Status choice: Menzen doesn't pick a status here and uses the one from its other settings, if any. */
+"common.default" = "默认";
 /* Alert button that deletes a custom activity preset. */
 "common.delete" = "删除";
 /* Row: the first line of text under the heading of a Discord activity. */
@@ -54,6 +73,10 @@
 "common.heading" = "标题";
 /* Custom activity: field for a picture's web address. */
 "common.image_link" = "图片链接";
+/* Custom activity: field for a button's text. */
+"common.label" = "按钮文本";
+/* Custom activity: field for the web address a button opens. */
+"common.link" = "链接";
 /* Activity type (as in "Listening to Spotify"), used as a section header and a picker option. */
 "common.listening" = "正在收听";
 /* App status: Menzen supports the app, but this version of it may not work fully. Keep it short. */
@@ -70,6 +93,8 @@
 "common.none" = "无";
 /* Value of a setting that's switched off. Keep it short. */
 "common.off" = "关闭";
+/* Alert button that closes the alert. */
+"common.ok" = "确定";
 /* Value of a setting that's switched on. Keep it short. */
 "common.on" = "开启";
 /* Activity type (as in "Playing a game"), used as a section header and a picker option. */
@@ -88,6 +113,8 @@
 "common.text" = "文本";
 /* Alert title when a custom activity's picture link can't be used. */
 "common.this_image_won_t_work" = "此图片无法使用";
+/* Alert title when a button's link won't open. */
+"common.this_link_won_t_work" = "此链接无法使用";
 /* Option and switch: show a timer counting up from when the activity started. */
 "common.time_elapsed" = "用时";
 /* Activity settings: an option for a line, the song or video title. */
@@ -101,21 +128,49 @@
 
 /* Connected Apps page: section header for the tweaks that asked to show activity. */
 "connected.apps" = "应用";
+/* Message of the alert that confirms removing a tweak from Connected Apps. It's listed again the next time the tweak asks to show activity. */
+"connected.it_shows_up_here_again" = "下次该应用请求显示活动状态时，它将重新出现在此列表中，且默认处于关闭状态。";
+/* Footer on a tweak's page in Connected Apps. %@ is the code signing identifier of the program that asked to show activity, such as com.example.tweak. Leave %@ untranslated. */
+"connected.registered_by_x" = "由 %@ 注册。";
+/* Button in the alert that confirms removing a tweak from Connected Apps. */
+"connected.remove" = "移除";
+/* Button on a tweak's page in Connected Apps that removes it from the list. */
+"connected.remove_app" = "移除应用";
+/* Title of the alert that confirms removing a tweak from Connected Apps. %@ is the tweak's name. */
+"connected.remove_x" = "确定要移除“%@”吗？";
+/* Notification body when a tweak first asks to show activity. Tapping the notification opens the Connected Apps page in Menzen's settings, where the person can allow it. */
+"connected.tap_to_allow_it_in_connected_apps" = "轻点以在“已连接的应用”中授予权限。";
+/* Notification title when a tweak first asks to show activity. %@ is the tweak's name. */
+"connected.x_wants_to_show_activity" = "%@ 请求显示活动状态";
 
 /* Custom Activity page: button that adds a new preset (a saved custom status). */
 "custom.add_preset" = "添加预设";
+/* Custom activity: heading of the first button's fields. */
+"custom.button_1" = "按钮 1";
+/* Custom activity: heading of the second button's fields. */
+"custom.button_2" = "按钮 2";
 /* Custom Activity page title and its on/off switch. */
 "custom.custom_activity" = "自定义活动状态";
 /* Button that deletes the preset being edited. */
 "custom.delete_preset" = "删除预设";
 /* Alert title. %@ is the preset's name. */
 "custom.delete_x" = "删除“%@”？";
+/* Custom preset: row choosing the Discord online status while the preset shows. */
+"custom.discord_status" = "Discord 在线状态";
 /* Shown next to the preset that's in use. Keep it short. */
 "custom.in_use" = "使用中";
+/* Custom activity: field for the most people the party takes. */
+"custom.max_size" = "最大人数";
+/* Custom activity: heading of the party size fields. */
+"custom.party" = "队伍";
 /* Section header for the list of saved custom statuses. */
 "custom.presets" = "预设";
+/* Custom activity: field for how many people are in the party. */
+"custom.size" = "当前人数";
 /* Alert title when more than one picture link can't be used. */
 "custom.these_images_won_t_work" = "无法使用这些图片";
+/* Alert title when several of a preset's links, including a button's, won't work. */
+"custom.these_links_won_t_work" = "无法使用这些链接";
 /* Row picking Playing, Listening or Watching. */
 "custom.type" = "类型";
 /* Name of a preset that has no name yet. */
@@ -134,14 +189,20 @@
 
 /* Starts a line naming which picture has a problem, before a colon and the problem. */
 "image.big_picture" = "大图";
+/* Problem with a picture link: Discord can't show this file type. */
+"image.discord_only_shows_png_jpeg_gif" = "Discord 仅支持显示 PNG、JPEG、GIF、WebP 和 AVIF 格式的图片。";
 /* Problem with a picture link. %@ is the system's error message. */
 "image.it_couldn_t_be_loaded_x" = "加载失败：%@";
 /* Starts a line naming which picture has a problem, before a colon and the problem. */
 "image.small_picture" = "小图";
 /* Problem with a picture link: it downloaded but isn't a readable image. */
 "image.the_image_couldn_t_be_read" = "无法读取图片。";
+/* Problem with a picture link. Keep https:// and the # sign as they are; # stands for the part of a link that starts with it. */
+"image.the_link_has_to_start_with" = "链接必须以 https:// 开头，且不得包含 #、令牌、密钥或密码。";
 /* Problem with a picture link: it points to a web page, not an image file. */
 "image.the_link_isn_t_an_image" = "该链接并非图片链接。请使用图片本身的链接，而非图片所在网页的链接。";
+/* Problem with a picture link: it redirects to another link. Keep https:// and the # sign as they are; # stands for the part of a link that starts with it. */
+"image.the_link_redirects_to_one" = "该链接重定向至一个不以 https:// 开头，或包含 #、令牌、密钥或密码的链接。";
 /* Problem with a picture link. %ld is an HTTP status code, such as 404. */
 "image.the_server_answered_with_error_x" = "服务器返回错误代码 %ld。";
 
@@ -152,6 +213,8 @@
 "priority.connected_apps" = "已连接的应用";
 /* Priority page row. */
 "priority.games" = "游戏";
+/* Priority page footer. Menzen checks the rows in order, top row first. */
+"priority.menzen_shows_the_first_of" = "Menzen 会按照从上到下的顺序检查各状态来源，并显示首个存在活动状态的来源所提供的信息。";
 /* Priority page row. */
 "priority.music_and_video" = "音乐与视频";
 
@@ -186,18 +249,37 @@
 /* Discord profile badge name. Use Discord's own name for it in your language. */
 "profile.partner" = "合作伙伴";
 
+/* Title of the alert an app shows when its update changed parts Menzen relies on. %1$@ is the app's name, %2$@ its version, such as 9.2. */
+"provider.menzen_may_not_work_with_x_x" = "Menzen 可能不兼容 %1$@ %2$@";
+/* In the same alert, before a list of technical names, one per line. Keep \n as it is; it starts a new line. %@ is the list. */
+"provider.missing_x" = "缺失项：\n%@";
+/* Message of the same alert. %@ is the app's name. */
+"provider.this_version_of_x_changed_parts" = "此版本的 %@ 修改了 Menzen 所依赖的部分功能，因此在 Menzen 更新之前，该应用中的播放内容可能无法显示在 Discord 上。反馈此问题有助于修复。";
+
 /* Settings row that opens the page choosing what each line and picture of the activity shows. */
 "root.activity" = "活动状态";
+/* Option for Clear Activity. */
+"root.after_10_seconds" = "10 秒后";
+/* Option for Clear Activity. */
+"root.after_1_minute" = "1 分钟后";
+/* Option for Clear Activity. */
+"root.after_30_seconds" = "30 秒后";
 /* Settings section header. */
 "root.appearance" = "外观";
 /* Settings row that opens the list of supported apps and games. */
 "root.apps" = "应用";
 /* Settings section header. */
 "root.behavior" = "行为";
+/* Settings row with a menu: how long activity keeps showing after media pauses or the person leaves a game. */
+"root.clear_activity" = "清除活动状态";
 /* Shown over the profile card while Menzen connects. */
 "root.connecting_to_discord" = "正在连接到 Discord……";
 /* Settings row and Priority page row. */
 "root.custom_activity" = "自定义活动状态";
+/* Note under the profile on Menzen's main page when Discord couldn't download a picture in the activity (a link the person or an app gave), so the activity shows on the profile without it. */
+"root.discord_couldn_t_download_the_picture" = "Discord 无法下载图片，因此你的个人资料中的活动状态将不显示该图片。部分网站不允许 Discord 下载其图片。Menzen 会每隔 5 分钟重试一次。";
+/* Shown over the profile on Menzen's main page when Discord refuses the activity Menzen sent, so it doesn't appear on the person's profile. %@ is Discord's own error message, in English. */
+"root.discord_didn_t_accept_the_activity_x" = "Discord 未接受该活动状态：%@";
 /* Shown over the profile card when Menzen can't reach Discord. */
 "root.discord_isn_t_connecting_sign_out" = "无法连接到 Discord。如果网络连接正常，请尝试退出登录后重新登录。";
 /* Main on/off switch for Menzen. */
@@ -206,10 +288,14 @@
 "root.every_setting_goes_back_to_its" = "所有设置都将恢复默认值。你仍会保持登录状态，自定义活动状态预设也会保留。";
 /* Note under the sign-in button. */
 "root.if_the_page_doesn_t_load" = "如果页面无法加载，请尝试在其他设备上登录。";
+/* Option for Clear Activity: clear it as soon as media pauses or the person leaves a game. */
+"root.immediately" = "立即";
 /* Option for Clear Activity: never clear it. */
 "root.keep_showing" = "继续显示";
 /* Settings row that opens what shows under the person's name in Discord's member list. */
 "root.member_list" = "成员列表";
+/* Note under the sign-in button when signing out couldn't delete the saved sign-in from the device. Use the name Discord gives its Authorized Apps settings page in your language. */
+"root.menzen_couldn_t_delete_the_sign" = "Menzen 无法删除此设备上的登录信息，因此重启后可能会恢复登录状态。请再次退出登录，或前往 Discord 设置中的“已授权的应用”移除 Menzen。";
 /* Error at the top of Settings when Menzen's background process isn't running. */
 "root.menzen_s_background_service_isn_t" = "Menzen 后台服务未运行，请尝试重新安装 Menzen。";
 /* Sign Out alert message. */
@@ -238,14 +324,20 @@
 "root.sign_out_and_back_in_to" = "退出登录并重新登录以显示你的徽章、横幅和 Nitro 状态。";
 /* Sign Out alert title. */
 "root.sign_out_of_discord" = "确定要退出 Discord 登录吗？";
+/* Note under the sign-in button after signing out when Discord couldn't be reached to end the sign-in. Use the name Discord gives its Authorized Apps settings page in your language. */
+"root.signed_out_on_this_device_but" = "已在此设备上退出登录，但无法连接到 Discord。若要同时解除 Discord 端的授权，请前往 Discord 设置中的“已授权的应用”移除 Menzen。";
 /* Sign-in button while signing in. */
 "root.signing_in" = "正在登录……";
 /* Settings section header for where activity comes from. */
 "root.sources" = "状态来源";
+/* Switch: set the Discord status to Do Not Disturb while the iPhone is in Do Not Disturb or a Focus. */
+"root.sync_do_not_disturb" = "同步勿扰模式";
 /* Error under the sign-in button. */
 "root.the_sign_in_page_couldn_t" = "无法打开登录页面，请重试。";
 /* Note under the sign-in button. */
 "root.you_sign_in_on_discord_s" = "你将在 Discord 官方页面上登录。Menzen 不会获取或保存你的密码。";
+/* Note under the profile on Menzen's main page when the person's Discord status is Invisible while Menzen is showing an activity. Use the name Discord gives the Invisible status in your language. */
+"root.your_discord_status_is_invisible" = "你的 Discord 状态为隐身，因此其他人无法看到此活动状态。";
 
 /* Title of the page for signing in on another device. */
 "signin.another_device" = "其他设备";
@@ -310,9 +402,20 @@
 "sources.open_x_to_check" = "打开 %@ 进行检测";
 /* Switch that shows apps Menzen doesn't support. */
 "sources.other_apps" = "其他应用";
+/* Switch on an app's or game's page in Sources: Privacy Mode for just that app. */
+"sources.privacy_mode" = "隐私模式";
 /* Button that asks on GitHub for a game's icon to be added. */
 "sources.request_icon_on_github" = "在 GitHub 上请求添加图标";
 /* Footer under Other Apps. */
 "sources.shows_unsupported_apps_with_less_information" = "显示尚未适配的应用，但可获取的信息较少。浏览器、聊天和社交应用将被跳过。";
 /* App details footer. %@ is the app's name. */
 "sources.some_parts_of_x_only_load" = "%@ 的部分内容仅在打开应用后才会加载。打开该应用后，Menzen 将完成检测并返回此页面。";
+
+/* Discord online status. */
+"status.dnd" = "请勿打扰";
+/* Discord online status: away. */
+"status.idle" = "闲置";
+/* Discord online status: shown as offline to others. */
+"status.invisible" = "隐身";
+/* Discord online status. */
+"status.online" = "在线";

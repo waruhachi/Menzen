@@ -1,7 +1,3 @@
-/* Menzen, English. Keys are grouped by where the text appears. The comment
-   above each string tells translators where it shows and what any %@ or %ld
-   stands for. Keep Menzen, Discord, Nitro, HypeSquad and GitHub as they are. */
-
 /* Activity preview at the top of Settings, above the person's Discord card. %@ is an app or game name. */
 "activity.listening_to_x" = "Ascultă %@";
 /* Activity preview, shown when nothing is playing. */

@@ -1,8 +1,157 @@
+/* Menzen, English. Keys are grouped by where the text appears. The comment
+   above each string tells translators where it shows and what any %@ or %ld
+   stands for. Keep Menzen, Discord, Nitro, HypeSquad and GitHub as they are. */
+
+/* Activity preview header when the activity shows only an app name, as in Privacy Mode. The name goes on the line below. */
+"activity.listening_to" = "Écoute";
 /* Activity preview at the top of Settings, above the person's Discord card. %@ is an app or game name. */
 "activity.listening_to_x" = "Écoute %@";
 /* Activity preview, shown when nothing is playing. */
 "activity.nothing_is_showing_right_now_open" = "Rien n'apparait pour l'instant. Mets de la musique ou joues à un jeu dans les applis supportées. Ça apparaîtra ici et sur ton profil Discord.";
+/* Button on a song's activity that opens it in its app. %@ is an app name, like Spotify. Discord cuts it off after 32 characters. */
+"activity.open_in_x" = "Ouvrir dans %@";
+/* Activity preview, after the second line: how many people are in the party out of the most it takes. The first %ld is the size, the second the maximum. */
+"activity.party_x_of_y" = "(%ld sur %ld)";
+/* Activity preview header when the activity shows only an app name, as in Privacy Mode. The name goes on the line below. */
+"activity.watching" = "Regarde";
 /* Activity preview. %@ is an app name. */
 "activity.watching_x" = "Regarde %@";
+
+/* Member List settings, footer. */
+"appearance.games_always_show_their_name" = "Les noms des jeux apparaissent toujours. Quand la ligne que tu choisis est vide, la 1ère ou l'en-tête apparaîtra à la place.";
 /* Activity settings: row for whether the activity's text and pictures link to the song, artist or app. */
 "appearance.links" = "Lien vers l'app / la musique";
+/* Activity settings: row for whether a song's activity has a button that opens it in its app. */
+"appearance.open_button" = "Bouton d'ouverture";
+/* Activity settings: section header for the big and small pictures. */
+"appearance.pictures" = "Images";
+/* Activity settings: row for the text shown when hovering the small picture on Discord. */
+"appearance.small_picture_text" = "Nom de la petite image";
+/* Sample text in the Activity settings preview: the title of a song. */
+"appearance.song_title" = "Titre de la musique";
+/* Activity settings: row for the third line of text on the activity card. */
+"appearance.third_line" = "3ᵉ ligne";
+/* Activity settings: row for how time is shown (progress bar or time elapsed). */
+"appearance.time" = "Indicateur de temps";
+
+/* Activity settings: an option for a line of the card. The album for music, the episode for video. */
+"card.album_or_episode" = "Épisode ou Album";
+/* Activity settings: an option for a picture, the playing app's icon. */
+"card.app_logo" = "Logo de l'app";
+/* Activity settings: an option for a line, the playing app's name. */
+"card.app_name" = "Nom de l'app";
+/* Activity settings: an option for a line. The artist for music, the show for video. */
+"card.artist_or_show" = "Artiste ou Œuvre";
+/* Activity settings: an option for a picture. The artist's or show's picture. */
+"card.artist_or_show_picture" = "Image de l'Artiste ou l'Œuvre";
+/* Activity settings: an option for a picture, the album art or video thumbnail. */
+"card.artwork" = "Illustration";
+/* Activity settings: an option for the heading, text the person types. */
+"card.custom" = "Customisé";
+/* Activity settings: an option for Time, a bar showing how far into the song or video it is. */
+"card.progress_bar" = "Barre";
+
+/* Sample text in the Activity settings preview: an album name. */
+"common.album" = "Album";
+/* Sample text in the Activity settings preview: an artist name. */
+"common.artist" = "Artiste";
+/* Row and section header: the large picture on the left of a Discord activity. */
+"common.big_picture" = "Image principale";
+/* Alert button. */
+"common.cancel" = "Annuler";
+/* Button that copies an app's support details for a bug report, on its details page and in the alert the app shows when an update changed parts Menzen relies on. */
+"common.copy_details" = "Copier les détails";
+/* Activity settings: row and field for heading text the person types. */
+"common.custom_heading" = "En-tête personnalisé";
+/* Discord Status choice: Menzen doesn't pick a status here and uses the one from its other settings, if any. */
+"common.default" = "Par défaut";
+/* Alert button that deletes a custom activity preset. */
+"common.delete" = "Supprimer";
+/* Row: the first line of text under the heading of a Discord activity. */
+"common.first_line" = "1ère ligne";
+/* Row: the bold top line of a Discord activity. */
+"common.heading" = "En-tête";
+/* Custom activity: field for a picture's web address. */
+"common.image_link" = "Lien de l'image";
+/* Custom activity: field for a button's text. */
+"common.label" = "Texte";
+/* Custom activity: field for the web address a button opens. */
+"common.link" = "Lien";
+/* Activity type (as in "Listening to Spotify"), used as a section header and a picker option. */
+"common.listening" = "Écoute";
+/* App status: Menzen supports the app, but this version of it may not work fully. Keep it short. */
+"common.may_not_work" = "Peut ne pas marcher";
+/* Error under the sign-in button. */
+"common.menzen_couldn_t_start_the_sign" = "Menzen ne peux pas se connecter. Merci de réessayer.";
+/* Row and page title: supported apps that aren't installed. */
+"common.more_supported_apps" = "Plus d'applis supportées";
+/* Field: the name shown as the activity heading. */
+"common.name" = "Nom";
+/* App status for a game Menzen has no icon for yet. Keep it short. */
+"common.no_icon" = "Aucune icône";
+/* Option meaning nothing is shown; also the placeholder of empty text fields. */
+"common.none" = "Rien";
+/* Value of a setting that's switched off. Keep it short. */
+"common.off" = "Off";
+/* Alert button that closes the alert. */
+"common.ok" = "OK";
+/* Value of a setting that's switched on. Keep it short. */
+"common.on" = "On";
+/* Activity type (as in "Playing a game"), used as a section header and a picker option. */
+"common.playing" = "Joue à";
+/* Button that opens a bug report on GitHub, on an app's details page and in the alert the app shows when an update changed parts Menzen relies on. */
+"common.report_on_github" = "Signaler sur GitHub";
+/* Row: the second line of text under the heading of a Discord activity. */
+"common.second_line" = "2ᵉ ligne";
+/* Row and section header: the small round picture on the corner of the big picture. */
+"common.small_picture" = "Image en indice";
+/* App details: row showing whether Menzen works with the app. */
+"common.status" = "Statut";
+/* App details: section header about how well Menzen works with the app. */
+"common.support" = "Support";
+/* Section header for text rows, and the field for the text shown when hovering a picture. */
+"common.text" = "Texte";
+/* Alert title when a custom activity's picture link can't be used. */
+"common.this_image_won_t_work" = "Cette image ne fonctionnera pas";
+/* Alert title when a button's link won't open. */
+"common.this_link_won_t_work" = "Ce lien ne marchera pas";
+/* Option and switch: show a timer counting up from when the activity started. */
+"common.time_elapsed" = "Temps écoulé";
+/* Activity settings: an option for a line, the song or video title. */
+"common.title" = "Titre";
+/* App details: row showing the installed app's version. */
+"common.version" = "Version";
+/* Activity type (as in "Watching Netflix"), used as a section header and a picker option. */
+"common.watching" = "Regarde";
+/* App status: Menzen fully works with this app. Keep it short. */
+"common.works" = "Compatible";
+
+/* Connected Apps page: section header for the tweaks that asked to show activity. */
+"connected.apps" = "Applis ";
+/* Message of the alert that confirms removing a tweak from Connected Apps. It's listed again the next time the tweak asks to show activity. */
+"connected.it_shows_up_here_again" = "Ça apparait désactivé ici la prochaine fois que ça demande de montrer l'activité.";
+/* Footer on a tweak's page in Connected Apps. %@ is the code signing identifier of the program that asked to show activity, such as com.example.tweak. Leave %@ untranslated. */
+"connected.registered_by_x" = "Enregistré par %@.";
+/* Button in the alert that confirms removing a tweak from Connected Apps. */
+"connected.remove" = "Retirer";
+/* Button on a tweak's page in Connected Apps that removes it from the list. */
+"connected.remove_app" = "Retirer l'Appli";
+/* Title of the alert that confirms removing a tweak from Connected Apps. %@ is the tweak's name. */
+"connected.remove_x" = "Retirer %@?";
+/* Notification body when a tweak first asks to show activity. Tapping the notification opens the Connected Apps page in Menzen's settings, where the person can allow it. */
+"connected.tap_to_allow_it_in_connected_apps" = "Appuyez pour l'autoriser dans les applis connectées.";
+/* Notification title when a tweak first asks to show activity. %@ is the tweak's name. */
+"connected.x_wants_to_show_activity" = "%@ peut afficher une activité";
+
+/* Custom Activity page: button that adds a new preset (a saved custom status). */
+"custom.add_preset" = "Ajouter une Activité";
+/* Custom activity: heading of the first button's fields. */
+"custom.button_1" = "Bouton 1";
+/* Custom activity: heading of the second button's fields. */
+"custom.button_2" = "Bouton 2";
+/* Custom Activity page title and its on/off switch. */
+"custom.custom_activity" = "Activité custom";
+/* Button that deletes the preset being edited. */
+"custom.delete_preset" = "Supprimer l'Activité";
+/* Alert title. %@ is the preset's name. */
+"custom.delete_x" = "Supprimer « %@ »?";

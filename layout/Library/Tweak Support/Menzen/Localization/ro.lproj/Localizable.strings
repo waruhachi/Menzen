@@ -1,11 +1,28 @@
+/* Menzen, English. Keys are grouped by where the text appears. The comment
+   above each string tells translators where it shows and what any %@ or %ld
+   stands for. Keep Menzen, Discord, Nitro, HypeSquad and GitHub as they are. */
+
+/* Activity preview header when the activity shows only an app name, as in Privacy Mode. The name goes on the line below. */
+"activity.listening_to" = "Ascultând";
 /* Activity preview at the top of Settings, above the person's Discord card. %@ is an app or game name. */
 "activity.listening_to_x" = "Ascultă %@";
 /* Activity preview, shown when nothing is playing. */
 "activity.nothing_is_showing_right_now_open" = "Nimic nu este arătat in acest moment. Deschide un joc sau joacă ceva într-o aplicație suportată, și va apărea aici și pe profilul tău.";
+/* Button on a song's activity that opens it in its app. %@ is an app name, like Spotify. Discord cuts it off after 32 characters. */
+"activity.open_in_x" = "Deschide în %@";
+/* Activity preview, after the second line: how many people are in the party out of the most it takes. The first %ld is the size, the second the maximum. */
+"activity.party_x_of_y" = "(%ld din %ld)";
+/* Activity preview header when the activity shows only an app name, as in Privacy Mode. The name goes on the line below. */
+"activity.watching" = "Vizualizând";
 /* Activity preview. %@ is an app name. */
 "activity.watching_x" = "Vizionează %@";
+
+/* Member List settings, footer. */
+"appearance.games_always_show_their_name" = "Jocurile își afișează întotdeauna numele. Atunci când rândul pe care îl selectezi este gol, se afișează în schimb primul rând sau antetul.";
 /* Activity settings: row for whether the activity's text and pictures link to the song, artist or app. */
 "appearance.links" = "Linkuri";
+/* Activity settings: row for whether a song's activity has a button that opens it in its app. */
+"appearance.open_button" = "Buton de Deschidere";
 /* Activity settings: section header for the big and small pictures. */
 "appearance.pictures" = "Imagini";
 /* Activity settings: row for the text shown when hovering the small picture on Discord. */
@@ -46,6 +63,8 @@
 "common.copy_details" = "Copiază Detalii";
 /* Activity settings: row and field for heading text the person types. */
 "common.custom_heading" = "Titlu Personalizat";
+/* Discord Status choice: Menzen doesn't pick a status here and uses the one from its other settings, if any. */
+"common.default" = "Implicit";
 /* Alert button that deletes a custom activity preset. */
 "common.delete" = "Șterge";
 /* Row: the first line of text under the heading of a Discord activity. */
@@ -54,6 +73,10 @@
 "common.heading" = "Titlu";
 /* Custom activity: field for a picture's web address. */
 "common.image_link" = "Link Imagine";
+/* Custom activity: field for a button's text. */
+"common.label" = "Etichetă";
+/* Custom activity: field for the web address a button opens. */
+"common.link" = "Link";
 /* Activity type (as in "Listening to Spotify"), used as a section header and a picker option. */
 "common.listening" = "Ascultare";
 /* App status: Menzen supports the app, but this version of it may not work fully. Keep it short. */
@@ -70,6 +93,8 @@
 "common.none" = "Niciuna";
 /* Value of a setting that's switched off. Keep it short. */
 "common.off" = "Oprit";
+/* Alert button that closes the alert. */
+"common.ok" = "OK";
 /* Value of a setting that's switched on. Keep it short. */
 "common.on" = "Pornit";
 /* Activity type (as in "Playing a game"), used as a section header and a picker option. */
@@ -88,6 +113,8 @@
 "common.text" = "Text";
 /* Alert title when a custom activity's picture link can't be used. */
 "common.this_image_won_t_work" = "Aceasta Imagine Nu Va Merge";
+/* Alert title when a button's link won't open. */
+"common.this_link_won_t_work" = "Acest Link Nu va Merge";
 /* Option and switch: show a timer counting up from when the activity started. */
 "common.time_elapsed" = "Timp Scurs";
 /* Activity settings: an option for a line, the song or video title. */
@@ -103,6 +130,8 @@
 "connected.apps" = "Aplicații";
 /* Message of the alert that confirms removing a tweak from Connected Apps. It's listed again the next time the tweak asks to show activity. */
 "connected.it_shows_up_here_again" = "Apare înapoi sus aici, oprit, următoarea oară întreabă ca să arate activitate.";
+/* Footer on a tweak's page in Connected Apps. %@ is the code signing identifier of the program that asked to show activity, such as com.example.tweak. Leave %@ untranslated. */
+"connected.registered_by_x" = "Înregistrat de %@.";
 /* Button in the alert that confirms removing a tweak from Connected Apps. */
 "connected.remove" = "Șterge";
 /* Button on a tweak's page in Connected Apps that removes it from the list. */
@@ -116,18 +145,32 @@
 
 /* Custom Activity page: button that adds a new preset (a saved custom status). */
 "custom.add_preset" = "Șterge Presetare";
+/* Custom activity: heading of the first button's fields. */
+"custom.button_1" = "Butonul 1";
+/* Custom activity: heading of the second button's fields. */
+"custom.button_2" = "Butonul 2";
 /* Custom Activity page title and its on/off switch. */
 "custom.custom_activity" = "Activitate Personalizată";
 /* Button that deletes the preset being edited. */
 "custom.delete_preset" = "Șterge Presetare";
 /* Alert title. %@ is the preset's name. */
 "custom.delete_x" = "Șterge \"%@\"?";
+/* Custom preset: row choosing the Discord online status while the preset shows. */
+"custom.discord_status" = "Statut Discord";
 /* Shown next to the preset that's in use. Keep it short. */
 "custom.in_use" = "În uz";
+/* Custom activity: field for the most people the party takes. */
+"custom.max_size" = "Mărime Maximă";
+/* Custom activity: heading of the party size fields. */
+"custom.party" = "Petrecere";
 /* Section header for the list of saved custom statuses. */
 "custom.presets" = "Presetări";
+/* Custom activity: field for how many people are in the party. */
+"custom.size" = "Mărime";
 /* Alert title when more than one picture link can't be used. */
 "custom.these_images_won_t_work" = "Aceste Imagini Nu vor Funcționa";
+/* Alert title when several of a preset's links, including a button's, won't work. */
+"custom.these_links_won_t_work" = "Aceste Link-uri Nu vor Merge";
 /* Row picking Playing, Listening or Watching. */
 "custom.type" = "Tip";
 /* Name of a preset that has no name yet. */
@@ -146,14 +189,20 @@
 
 /* Starts a line naming which picture has a problem, before a colon and the problem. */
 "image.big_picture" = "Imagine Mare";
+/* Problem with a picture link: Discord can't show this file type. */
+"image.discord_only_shows_png_jpeg_gif" = "Discord afișează doar PNG, JPEG, GIF, WebP și imagini AVIF.";
 /* Problem with a picture link. %@ is the system's error message. */
 "image.it_couldn_t_be_loaded_x" = "Nu a putut fi încărcată: %@";
 /* Starts a line naming which picture has a problem, before a colon and the problem. */
 "image.small_picture" = "Imagine Mică";
 /* Problem with a picture link: it downloaded but isn't a readable image. */
 "image.the_image_couldn_t_be_read" = "Imaginea nu a putut fi citită.";
+/* Problem with a picture link. Keep https:// and the # sign as they are; # stands for the part of a link that starts with it. */
+"image.the_link_has_to_start_with" = "Link-ul trebuie să încapă cu https:// și nu poate conține un #, un token, o cheie sau o parolă.";
 /* Problem with a picture link: it points to a web page, not an image file. */
 "image.the_link_isn_t_an_image" = "Linkul nu este o imagine. Utilizează linkul imaginii proprii, nu pagina pe care e.";
+/* Problem with a picture link: it redirects to another link. Keep https:// and the # sign as they are; # stands for the part of a link that starts with it. */
+"image.the_link_redirects_to_one" = "Link-ul redirecționează la unul care nu începe cu https://, sau continue un #, un token, o cheie sau o parolă.";
 /* Problem with a picture link. %ld is an HTTP status code, such as 404. */
 "image.the_server_answered_with_error_x" = "Serverul a răspuns cu eroarea %ld.";
 
@@ -200,6 +249,13 @@
 /* Discord profile badge name. Use Discord's own name for it in your language. */
 "profile.partner" = "Partener";
 
+/* Title of the alert an app shows when its update changed parts Menzen relies on. %1$@ is the app's name, %2$@ its version, such as 9.2. */
+"provider.menzen_may_not_work_with_x_x" = "Menzen s-ar putea as nu meargă cu %1$@ %2$@";
+/* In the same alert, before a list of technical names, one per line. Keep \n as it is; it starts a new line. %@ is the list. */
+"provider.missing_x" = "Lipește:\n%@";
+/* Message of the same alert. %@ is the app's name. */
+"provider.this_version_of_x_changed_parts" = "Această versiune de %@ a schimbat părți din care Menzen se bazează, deci ce vrei să te joci în el sar putea să nu se afișeze pe Discord până când Menzen este actualizat. Raportându-l îl ajută să fie reparat.";
+
 /* Settings row that opens the page choosing what each line and picture of the activity shows. */
 "root.activity" = "Activitate";
 /* Option for Clear Activity. */
@@ -220,6 +276,10 @@
 "root.connecting_to_discord" = "Conectare la Discord…";
 /* Settings row and Priority page row. */
 "root.custom_activity" = "Activitate Personalizată";
+/* Note under the profile on Menzen's main page when Discord couldn't download a picture in the activity (a link the person or an app gave), so the activity shows on the profile without it. */
+"root.discord_couldn_t_download_the_picture" = "Discord nu a putut descărca această imagine, deci profilul dumneavoastră arată activitatea fără el. Unele site-uri nu lasă pe Discord să downloadeze imaginile lor. Menzen încearcă din nou din 5 în 5 minute.";
+/* Shown over the profile on Menzen's main page when Discord refuses the activity Menzen sent, so it doesn't appear on the person's profile. %@ is Discord's own error message, in English. */
+"root.discord_didn_t_accept_the_activity_x" = "Discord nu a acceptat activitatea: %@";
 /* Shown over the profile card when Menzen can't reach Discord. */
 "root.discord_isn_t_connecting_sign_out" = "Discord nu se conectează. Dacă este online, deconectează-te din cont și conectează-te din nou.";
 /* Main on/off switch for Menzen. */
@@ -234,6 +294,8 @@
 "root.keep_showing" = "Continuă să Afișezi";
 /* Settings row that opens what shows under the person's name in Discord's member list. */
 "root.member_list" = "Listă Membri";
+/* Note under the sign-in button when signing out couldn't delete the saved sign-in from the device. Use the name Discord gives its Authorized Apps settings page in your language. */
+"root.menzen_couldn_t_delete_the_sign" = "Menzen nu a putut șterge autentificarea de pe acest dispozitiv, deci s-ar putea să se reîntoarcă după o restartare. Deconectează-te din nou, sau șterge Menzen sub Aplicații Autorizate în setările Discord.";
 /* Error at the top of Settings when Menzen's background process isn't running. */
 "root.menzen_s_background_service_isn_t" = "Serviciul de fundal lui Benzen nu rulează. Încearcă să reinstalezi Menzen.";
 /* Sign Out alert message. */
@@ -262,14 +324,20 @@
 "root.sign_out_and_back_in_to" = "Deconectează-te și conectează-te pentru a-ți afișa insignele, bannerul și Nitro.";
 /* Sign Out alert title. */
 "root.sign_out_of_discord" = "Deconectare din Discord?";
+/* Note under the sign-in button after signing out when Discord couldn't be reached to end the sign-in. Use the name Discord gives its Authorized Apps settings page in your language. */
+"root.signed_out_on_this_device_but" = "Deconectat pe acest dispozitiv, dar Discord nu poate fi contactat. Pentru a încheia autentificarea și acolo, șterge Menzen sub Aplicații Autorizate în setările Discord.";
 /* Sign-in button while signing in. */
 "root.signing_in" = "Conectare…";
 /* Settings section header for where activity comes from. */
 "root.sources" = "Surse";
+/* Switch: set the Discord status to Do Not Disturb while the iPhone is in Do Not Disturb or a Focus. */
+"root.sync_do_not_disturb" = "Sincronizează Nu Deranjați";
 /* Error under the sign-in button. */
 "root.the_sign_in_page_couldn_t" = "Pagina de conectare nu a putut fi deschisă. Încearcă din nou.";
 /* Note under the sign-in button. */
 "root.you_sign_in_on_discord_s" = "Tu te conectezi pe pagina lui Discord proprie. Menzen nu Vede sau depozită parola dumneavoastră.";
+/* Note under the profile on Menzen's main page when the person's Discord status is Invisible while Menzen is showing an activity. Use the name Discord gives the Invisible status in your language. */
+"root.your_discord_status_is_invisible" = "Discursul Dumneavoastră este invizibil, deci nimeni altcineva nu poate vedea această activitate.";
 
 /* Title of the page for signing in on another device. */
 "signin.another_device" = "Alt Dispozitiv";
@@ -342,3 +410,12 @@
 "sources.shows_unsupported_apps_with_less_information" = "Arată aplicații nesuportate, cu mai puțină informație. Browsere, chat-uri și aplicații de internet social sunt sărite.";
 /* App details footer. %@ is the app's name. */
 "sources.some_parts_of_x_only_load" = "Unele părți din %@ se încarcă doar o singură data odată ce e deschis. Deschizând-ul lasă pe Menzen să termine verificând, apoi te aduce înapoi aici.";
+
+/* Discord online status. */
+"status.dnd" = "Nu Deranjați";
+/* Discord online status: away. */
+"status.idle" = "Inactiv";
+/* Discord online status: shown as offline to others. */
+"status.invisible" = "Invizibil";
+/* Discord online status. */
+"status.online" = "Online";

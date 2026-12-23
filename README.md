@@ -80,6 +80,16 @@ Thanks to everyone who translates Menzen:
         <sub><b>221 words</b></sub>
         <br /><sub><b><code title="French">fr</code></b></sub>
       </td>
+      <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/luisgbr1el"><img alt="logo" style="width: 64px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14628326/medium/0218a3ff0778298da543c82f87f88098.jpeg" />
+          <br />
+          <sub><b>Luis Gabriel</b></sub>
+          <br />
+          <sub><b>(luisgbr1el)</b></sub></a>
+        <br />
+        <sub><b>201 words</b></sub>
+        <br /><sub><b><code title="Portuguese, Brazilian">pt-BR</code></b></sub>
+      </td>
     </tr>
   </tbody>
 </table>

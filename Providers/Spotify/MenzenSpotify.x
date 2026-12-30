@@ -261,9 +261,9 @@ static NSDictionary *MenzenExtras(MPNowPlayingInfoCenter *center, NSDictionary *
 	MenzenProviderCheck(@[
 		@"SPTEsperantoPlayer -addPlayerObserver:",
 		@"SPTEsperantoPlayer -state",
-		@"SPTPlayerState -track",
-		@"SPTPlayerTrack -URI",
-		@"SPTPlayerTrack -metadata",
+		@"SPTPlayerState -track | SPTPlayerStateImplementation -track",
+		@"SPTPlayerTrack -URI | SPTPlayerTrackImplementation -URI",
+		@"SPTPlayerTrack -metadata | SPTPlayerTrackImplementation -metadata",
 	], @[
 		@"SPTDataLoaderRequest +requestWithURL:sourceIdentifier:",
 		@"SPTDataLoaderBlockWrapper -initWithDataLoader:",

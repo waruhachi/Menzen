@@ -1,7 +1,8 @@
 #import "MenzenDeezer.h"
 
 // The app publishes no IDs; +[DZRAudioPlayer sharedAudioPlayer].currentTrack
-// has them, and the cover and artist picture hashes (coverSeed).
+// has them, and the cover and artist picture hashes (coverSeed). Older versions
+// name it sharedPlayer.
 
 // Uploads and other local tracks have none.
 static NSString *MenzenCatalogID(id value) {
@@ -21,7 +22,9 @@ static NSString *MenzenSeed(id value) {
 static NSDictionary *MenzenExtras(MPNowPlayingInfoCenter *center, NSDictionary *info, NSMutableDictionary *withExtras) {
 	if (withExtras[MPNowPlayingInfoPropertyAssetURL]) return nil;
 
-	id track = MenzenGet(MenzenGet(%c(DZRAudioPlayer), @"sharedAudioPlayer"), @"currentTrack");
+	Class playerClass = %c(DZRAudioPlayer);
+	id player = MenzenGet(playerClass, @"sharedAudioPlayer") ?: MenzenGet(playerClass, @"sharedPlayer");
+	id track = MenzenGet(player, @"currentTrack");
 	Class trackClass = %c(DeezerTrack);
 	if (!trackClass || ![track isKindOfClass:trackClass]) return nil;
 
@@ -53,7 +56,7 @@ static NSDictionary *MenzenExtras(MPNowPlayingInfoCenter *center, NSDictionary *
 
 %ctor {
 	MenzenProviderCheck(@[
-		@"DZRAudioPlayer +sharedAudioPlayer",
+		@"DZRAudioPlayer +sharedAudioPlayer | DZRAudioPlayer +sharedPlayer",
 		@"DZRAudioPlayer -currentTrack",
 		@"DeezerTrack -title",
 		@"DeezerTrack -deezerId",

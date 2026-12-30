@@ -1,11 +1,12 @@
 #import "MenzenYouTubeTV.h"
 
 // The cover comes from YTLockScreenControllerState, built just before the
-// app publishes, keyed by the external content ID. The player itself only
-// has the channel's picture.
+// app publishes, keyed by the external content ID, or by the title in older
+// versions, which have no ID. The player itself only has the channel's picture.
 
 @interface YTLockScreenControllerState : NSObject
 - (NSString *)contentIdentifier;
+- (NSString *)title;
 - (NSDictionary<NSValue *, NSString *> *)thumbnailURLs;
 @end
 
@@ -38,7 +39,9 @@ static NSString *MenzenCover(NSDictionary *thumbnails) {
 	NSString *contentID = [self respondsToSelector:@selector(contentIdentifier)] ? self.contentIdentifier : nil;
 	NSDictionary *thumbnails = [self respondsToSelector:@selector(thumbnailURLs)] ? self.thumbnailURLs : nil;
 	NSString *cover = [thumbnails isKindOfClass:NSDictionary.class] ? MenzenCover(thumbnails) : nil;
-	if (MenzenString(contentID) && cover) covers[contentID] = cover;
+	NSString *title = [self respondsToSelector:@selector(title)] ? self.title : nil;
+	NSString *key = MenzenString(contentID) ?: MenzenString(title);
+	if (key && cover) covers[key] = cover;
 
 	return self;
 }
@@ -47,10 +50,11 @@ static NSString *MenzenCover(NSDictionary *thumbnails) {
 
 static NSDictionary *MenzenExtras(MPNowPlayingInfoCenter *center, NSDictionary *info, NSMutableDictionary *withExtras) {
 	NSString *contentID = MenzenString(info[MPNowPlayingInfoPropertyExternalContentIdentifier]);
-	if (!contentID || withExtras[MPNowPlayingInfoPropertyAssetURL]) return nil;
+	NSString *key = contentID ?: MenzenString(info[MPMediaItemPropertyTitle]);
+	if (!key || withExtras[MPNowPlayingInfoPropertyAssetURL]) return nil;
 
 	NSMutableDictionary *extras = [NSMutableDictionary dictionary];
-	extras[MenzenExtrasCoverKey] = covers[contentID];
+	extras[MenzenExtrasCoverKey] = covers[key];
 	// Video IDs are 11 characters; other content has random IDs.
 	if (contentID.length == 11 && ![contentID containsString:@"."] && ![contentID containsString:@":"]) extras[MenzenExtrasTitleURLKey] = MenzenLinkURL(@"https://tv.youtube.com/watch/%@", contentID);
 
@@ -59,7 +63,7 @@ static NSDictionary *MenzenExtras(MPNowPlayingInfoCenter *center, NSDictionary *
 
 %ctor {
 	covers = [[MenzenCache alloc] initWithLimit:200];
-	MenzenProviderCheck(@[@"YTLockScreenControllerState -initWithBuilder:", @"YTLockScreenControllerState -contentIdentifier", @"YTLockScreenControllerState -thumbnailURLs"], @[]);
+	MenzenProviderCheck(@[@"YTLockScreenControllerState -initWithBuilder:", @"YTLockScreenControllerState -contentIdentifier | YTLockScreenControllerState -title", @"YTLockScreenControllerState -thumbnailURLs"], @[]);
 	MenzenAddExtras(MenzenExtras);
 	%init;
 }

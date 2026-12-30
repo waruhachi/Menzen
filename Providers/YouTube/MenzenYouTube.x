@@ -660,6 +660,20 @@ static NSDictionary *MenzenInfoWithExtras(NSDictionary *info) {
 
 %end
 
+// Older versions, such as the last ones for iOS 14, give no stoppage reason.
+%group NoReason
+
+%hook YTPlayerViewController
+
+- (void)potentiallyMutatedSingleVideo:(id)video mediaStateDidChangeFromState:(NSInteger)fromState toState:(NSInteger)toState {
+	%orig;
+	MenzenPublish(self);
+}
+
+%end
+
+%end
+
 %group Video
 
 %hook YTWatchNextViewController
@@ -720,7 +734,7 @@ static NSDictionary *MenzenInfoWithExtras(NSDictionary *info) {
 		@"YTPlayerViewController -contentVideoID",
 		@"YTPlayerViewController -contentPlayerResponse | YTPlaybackData -playerResponse",
 		@"YTPlayerViewController -activeVideo",
-		@"YTPlayerViewController -potentiallyMutatedSingleVideo:mediaStateDidChangeFromState:toState:stoppageReason:",
+		@"YTPlayerViewController -potentiallyMutatedSingleVideo:mediaStateDidChangeFromState:toState:stoppageReason: | YTPlayerViewController -potentiallyMutatedSingleVideo:mediaStateDidChangeFromState:toState:",
 		@"YTPlayerResponse -playerData",
 		@"YTIPlayerResponse -videoDetails",
 		@"YTIVideoDetails -title",
@@ -742,6 +756,10 @@ static NSDictionary *MenzenInfoWithExtras(NSDictionary *info) {
 	publicVideos = [[MenzenCache alloc] initWithLimit:64];
 	artistPictures = [NSMutableDictionary dictionary];
 	%init;
+
+	BOOL givesReason = [%c(YTPlayerViewController) instancesRespondToSelector:@selector(potentiallyMutatedSingleVideo:mediaStateDidChangeFromState:toState:stoppageReason:)];
+	BOOL givesState = [%c(YTPlayerViewController) instancesRespondToSelector:@selector(potentiallyMutatedSingleVideo:mediaStateDidChangeFromState:toState:)];
+	if (!givesReason && givesState) %init(NoReason);
 
 	if (music && %c(YTQueueItem)) {
 		queueItems = [NSHashTable weakObjectsHashTable];

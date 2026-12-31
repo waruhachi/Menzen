@@ -1,0 +1,14 @@
+/* Custom activity: field for how many people are in the party. */
+"custom.size" = "Kích thước";
+/* Alert title when more than one picture link can't be used. */
+"custom.these_images_won_t_work" = "Những ảnh này sẽ không hoạt động";
+/* Alert title when several of a preset's links, including a button's, won't work. */
+"custom.these_links_won_t_work" = "Những liên kết này sẽ không hoạt động";
+/* Alert button: use the preset even though a picture won't show. */
+"custom.use_anyway" = "Cứ dùng";
+/* Button that makes this preset the one shown on Discord. */
+"custom.use_this_preset" = "Dùng preset này";
+/* Shown on Discord under a show's name. %ld is the season number. */
+"episode.season_x" = "Mùa %ld";
+/* Shown on Discord under a show's name. %1$ld is the season number, %2$ld the episode number; you can swap their order. */
+"episode.season_x_episode_x" = "Mùa %1$ld, Tập %2$ld";

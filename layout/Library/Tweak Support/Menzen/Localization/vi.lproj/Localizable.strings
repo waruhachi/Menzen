@@ -12,3 +12,5 @@
 "episode.season_x" = "Mùa %ld";
 /* Shown on Discord under a show's name. %1$ld is the season number, %2$ld the episode number; you can swap their order. */
 "episode.season_x_episode_x" = "Mùa %1$ld, Tập %2$ld";
+/* Priority page row. */
+"priority.music_and_video" = "Nhạc & Video";

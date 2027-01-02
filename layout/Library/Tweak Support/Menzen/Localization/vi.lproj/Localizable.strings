@@ -3,7 +3,7 @@
    stands for. Keep Menzen, Discord, Nitro, HypeSquad and GitHub as they are. */
 
 /* Activity preview header when the activity shows only an app name, as in Privacy Mode. The name goes on the line below. */
-"activity.listening_to" = "Đang nghe ";
+"activity.listening_to" = "Đang nghe";
 /* Activity preview at the top of Settings, above the person's Discord card. %@ is an app or game name. */
 "activity.listening_to_x" = "Đang nghe %@";
 /* Activity preview, shown when nothing is playing. */
@@ -82,13 +82,13 @@
 /* App status: Menzen supports the app, but this version of it may not work fully. Keep it short. */
 "common.may_not_work" = "Có thể không hoạt động";
 /* Error under the sign-in button. */
-"common.menzen_couldn_t_start_the_sign" = "Menzen không thế đăng nhập. Vui lòng thử lại";
+"common.menzen_couldn_t_start_the_sign" = "Menzen không thế đăng nhập. Vui lòng thử lại.";
 /* Row and page title: supported apps that aren't installed. */
 "common.more_supported_apps" = "Các ứng dụng hỗ trợ khác";
 /* Field: the name shown as the activity heading. */
 "common.name" = "Tên";
 /* App status for a game Menzen has no icon for yet. Keep it short. */
-"common.no_icon" = "Không biểu tượng";
+"common.no_icon" = "Không icon";
 /* Option meaning nothing is shown; also the placeholder of empty text fields. */
 "common.none" = "Trống";
 /* Value of a setting that's switched off. Keep it short. */
@@ -359,6 +359,24 @@
 "signin.error.discord_didn_t_send_a_sign" = "Discord chưa gửi mã đăng nhập. Vui lòng thử lại.";
 /* Sign-in error when Discord signed Menzen out. */
 "signin.error.discord_ended_the_sign_in_sign" = "Discord kết thúc đăng nhập. Đăng nhập lại.";
+/* Sign-in error. */
+"signin.error.discord_sent_back_an_unexpected_address" = "Discord đưa lại một địa chỉ không mong muốn. Vui lòng thử lại.";
+/* Sign-in error. */
+"signin.error.the_sign_in_didn_t_match" = "Thông tin đăng nhập không khớp với Menzen. Vui lòng thử lại.";
+/* Sign-in error. */
+"signin.error.the_sign_in_took_too_long" = "Quá trình đăng nhập mất quá lâu. Vui lòng thử lại.";
+/* Sign-in error on the Another Device page; a new code follows it. */
+"signin.error.the_sign_in_was_declined" = "Quá trình đăng nhập bị từ chối";
+/* Added after a sign-in error when a new code appears, so keep the space at the start. */
+"signin.here_s_a_new_code" = " Đây là mã mới";
+/* Above a short code. Keep discord.com/activate as it is. */
+"signin.or_go_to_discord_com_activate" = "Hoặc vào discord.com/activate trên bất kỳ thiết bị nào khác và nhập:";
+/* Read aloud by VoiceOver for the QR code. */
+"signin.qr_code_for_discord_s_sign" = "Mã QR cho trang đăng nhập của Discord";
+/* Above the QR code. */
+"signin.scan_this_code_with_another_phone" = "Quét mã này với camera điện thoạt khác, rồi đăng nhập Discord ở đó và uỷ quyền Menzen";
+/* Button that shares the sign-in link. */
+"signin.share" = "Chia sẻ";
 /* Button that gets a new code. */
 "signin.try_again" = "Thử lại";
 
@@ -366,8 +384,12 @@
 "sources.apps" = "Ứng dụng";
 /* Section header for features that may not work well. */
 "sources.experimental" = "Thử nghiệm";
+/* App status: Menzen uses only what the app tells the system's media controls. Keep it short. */
+"sources.media_controls_only" = "Chỉ điều khiển nhạc";
 /* App details footer. %@ is the app's name. */
-"sources.menzen_shows_what_x_shares_with" = "Menzen hiện %@ ";
+"sources.menzen_hasn_t_checked_this_version" = "Menzen chưa kiểm tra phiên bản của %@. Mở lên để Menzen kiểm tra, và bạn sẽ quay lại đây.";
+/* App details footer. %@ is the app's name. */
+"sources.menzen_shows_what_x_shares_with" = "Menzen cho thấy những gì %@ chia sẻ với các điều khiển phương tiện của hệ thống.";
 /* Footer on the Apps page. */
 "sources.none_of_the_apps_menzen_supports" = "Không app nào hỗ trợ Menzen đã được cài đặt";
 /* App status. Keep it short. */
@@ -385,7 +407,7 @@
 /* Button that asks on GitHub for a game's icon to be added. */
 "sources.request_icon_on_github" = "Request icon trên GitHub";
 /* Footer under Other Apps. */
-"sources.shows_unsupported_apps_with_less_information" = "Hiện những ứng dụng không hỗ trợ, với ít thông tin. Trình duyệt, nhắn tin và mạng xã hội đều bỏ qua";
+"sources.shows_unsupported_apps_with_less_information" = "Hiện những ứng dụng không hỗ trợ, với ít thông tin. Trình duyệt, nhắn tin và mạng xã hội đều bỏ qua..";
 /* App details footer. %@ is the app's name. */
 "sources.some_parts_of_x_only_load" = "Một số phần của %@ chỉ load khi mở. Mở nó lên để Menzen hoàn thành việc kiểm tra, và nó sẽ đưa bạn về đây.";
 

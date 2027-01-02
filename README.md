@@ -77,7 +77,7 @@ Thanks to everyone who translates Menzen:
           <br />
           <sub><b>(unknownuser47)</b></sub></a>
         <br />
-        <sub><b>783 words</b></sub>
+        <sub><b>869 words</b></sub>
         <br /><sub><b><code title="Vietnamese">vi</code></b></sub>
       </td>
       <td align="center" valign="top">
